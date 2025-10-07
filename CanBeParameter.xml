@@ -1,0 +1,41 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt</file>
+  <line>20</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudMirrorRenderer HudMirrorRenderer(android.graphics.Bitmap baseMap, float pixelsPerMeter, int hudWidth, int hudHeight, float windowMetersW, float windowMetersH)" />
+  <problem_class id="CanBeParameter" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Constructor parameter is never used as a property</problem_class>
+  <description>Constructor parameter is never used as a property</description>
+  <highlighted_element>val</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>3</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt</file>
+  <line>23</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudMirrorRenderer HudMirrorRenderer(android.graphics.Bitmap baseMap, float pixelsPerMeter, int hudWidth, int hudHeight, float windowMetersW, float windowMetersH)" />
+  <problem_class id="CanBeParameter" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Constructor parameter is never used as a property</problem_class>
+  <description>Constructor parameter is never used as a property</description>
+  <highlighted_element>val</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>3</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt</file>
+  <line>24</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudMirrorRenderer HudMirrorRenderer(android.graphics.Bitmap baseMap, float pixelsPerMeter, int hudWidth, int hudHeight, float windowMetersW, float windowMetersH)" />
+  <problem_class id="CanBeParameter" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Constructor parameter is never used as a property</problem_class>
+  <description>Constructor parameter is never used as a property</description>
+  <highlighted_element>val</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>3</length>
+</problem>
+</problems>

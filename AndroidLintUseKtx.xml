@@ -1,0 +1,58 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>185</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt" />
+  <problem_class id="AndroidLintUseKtx" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Use KTX extension function</problem_class>
+  <hints />
+  <description>&lt;html&gt;Use the KTX extension function &lt;code&gt;Bitmap.scale&lt;/code&gt; instead?&lt;/html&gt;</description>
+  <highlighted_element>Bitmap.createScaledBitmap(src, 640, 400, false)</highlighted_element>
+  <language>kotlin</language>
+  <offset>21</offset>
+  <length>47</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>197</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt" />
+  <problem_class id="AndroidLintUseKtx" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Use KTX extension function</problem_class>
+  <hints />
+  <description>&lt;html&gt;Use the KTX function &lt;code&gt;createBitmap&lt;/code&gt; instead?&lt;/html&gt;</description>
+  <highlighted_element>Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)</highlighted_element>
+  <language>kotlin</language>
+  <offset>18</offset>
+  <length>50</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/PixelConverters.kt</file>
+  <line>54</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/PixelConverters.kt" />
+  <problem_class id="AndroidLintUseKtx" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Use KTX extension function</problem_class>
+  <hints />
+  <description>&lt;html&gt;Use the KTX extension function &lt;code&gt;Bitmap.scale&lt;/code&gt; instead?&lt;/html&gt;</description>
+  <highlighted_element>Bitmap.createScaledBitmap( bmp, (bmp.width * s).toInt().coerceAtLeast(1), ...</highlighted_element>
+  <language>kotlin</language>
+  <offset>15</offset>
+  <length>179</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt</file>
+  <line>31</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt" />
+  <problem_class id="AndroidLintUseKtx" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Use KTX extension function</problem_class>
+  <hints />
+  <description>&lt;html&gt;Use the KTX function &lt;code&gt;createBitmap&lt;/code&gt; instead?&lt;/html&gt;</description>
+  <highlighted_element>Bitmap.createBitmap(hudWidth, hudHeight, Bitmap.Config.ARGB_8888)</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>65</length>
+</problem>
+</problems>

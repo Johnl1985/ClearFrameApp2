@@ -1,0 +1,34 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteTransport.kt</file>
+  <line>10</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteTransport void disconnect()" />
+  <problem_class id="EmptyMethod" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Empty method</problem_class>
+  <hints>
+    <hint value="true" />
+  </hints>
+  <description>All implementations of this method are empty</description>
+  <highlighted_element>disconnect</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>11</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteSDK void disconnect()" />
+  <problem_class id="EmptyMethod" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Empty method</problem_class>
+  <hints>
+    <hint value="true" />
+  </hints>
+  <description>All implementations of this method are empty</description>
+  <highlighted_element>disconnect</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+</problems>

@@ -1,0 +1,44 @@
+﻿package com.clearframe.app.hud
+
+import android.util.Log
+
+/**
+ * One-call bootstrap you can invoke after you connect.
+ * It resolves UltraliteSDK (via getSdk/sdk/outer), applies CANVAS (or DEFAULT) layout, and ensures visibility.
+ */
+object HudLayoutBootstrap {
+    private const val TAG = "HudLayoutBootstrap"
+
+    /** Call with whatever you have: Z100HudMirror, SDK, or Canvas. */
+    fun run(canvasOrSdk: Any?): Boolean {
+        if (canvasOrSdk == null) {
+            Log.e(TAG, "run: null input")
+            return false
+        }
+
+        // Prefer targeting the SDK
+        val sdk = UltraliteLayoutCompat.findSdk(canvasOrSdk)
+        val canvas = UltraliteLayoutCompat.findCanvas(canvasOrSdk)
+        val owner = sdk ?: canvas ?: canvasOrSdk
+
+        UltraliteLayoutCompat.dumpApi("Owner", owner)
+        if (sdk != null) UltraliteLayoutCompat.dumpApi("SDK", sdk)
+
+        val layout = resolveLayoutEnum("CANVAS") ?: resolveLayoutEnum("DEFAULT")
+        if (layout == null) {
+            Log.e(TAG, "run: could not resolve com.vuzix.ultralite.Layout")
+            return false
+        }
+
+        val okLayout = UltraliteLayoutCompat.applyLayout(owner, layout)
+        val okVis    = UltraliteLayoutCompat.ensureVisible(owner)
+        Log.i(TAG, "run: layoutApplied=$okLayout visible=$okVis")
+        return okLayout && okVis
+    }
+
+    private fun resolveLayoutEnum(name: String): Any? = runCatching {
+        val enumCls = Class.forName("com.vuzix.ultralite.Layout")
+        enumCls.enumConstants.firstOrNull { it.toString() == name }
+    }.getOrNull()
+}
+

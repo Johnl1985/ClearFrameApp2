@@ -1,0 +1,2637 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/AndroidManifest.xml.bak</file>
+  <line>2</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/AndroidManifest.xml.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>23</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak</file>
+  <line>1</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak</file>
+  <line>35</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>3</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak</file>
+  <line>36</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>11</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak</file>
+  <line>36</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/MainActivity.kt.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>17</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/MotionTracker.kt.bak</file>
+  <line>1</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/MotionTracker.kt.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak</file>
+  <line>8</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>21</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak</file>
+  <line>58</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak</file>
+  <line>58</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak</file>
+  <line>59</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>31</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak</file>
+  <line>59</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/.backup_20251001_234514/build.gradle.kts.bak" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>35</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'jvmargs'</description>
+  <highlighted_element>jvmargs</highlighted_element>
+  <language>TEXT</language>
+  <offset>11</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>35</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Dfile'</description>
+  <highlighted_element>Dfile</highlighted_element>
+  <language>TEXT</language>
+  <offset>27</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>50</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>21</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>84</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>84</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>85</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>31</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>85</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>114</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontwarn'</description>
+  <highlighted_element>dontwarn</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>115</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontnote'</description>
+  <highlighted_element>dontnote</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>123</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepclasseswithmembers'</description>
+  <highlighted_element>keepclasseswithmembers</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>127</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepattributes'</description>
+  <highlighted_element>keepattributes</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>138</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontoptimize'</description>
+  <highlighted_element>dontoptimize</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>139</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepclassmembers'</description>
+  <highlighted_element>keepclassmembers</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>390</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'BCFF'</description>
+  <highlighted_element>BCFF</highlighted_element>
+  <language>TEXT</language>
+  <offset>27</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>547</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'drawscope'</description>
+  <highlighted_element>drawscope</highlighted_element>
+  <language>TEXT</language>
+  <offset>36</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>916</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ushr'</description>
+  <highlighted_element>ushr</highlighted_element>
+  <language>TEXT</language>
+  <offset>23</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/ProjectSnapshot.txt</file>
+  <line>1085</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/ProjectSnapshot.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'baos'</description>
+  <highlighted_element>baos</highlighted_element>
+  <language>TEXT</language>
+  <offset>20</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts</file>
+  <line>51</line>
+  <module>ClearFrameApp2.app</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts</file>
+  <line>51</line>
+  <module>ClearFrameApp2.app</module>
+  <package>&lt;default&gt;</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>17</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723</file>
+  <line>8</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>21</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723</file>
+  <line>58</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723</file>
+  <line>58</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723</file>
+  <line>59</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>31</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723</file>
+  <line>59</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251002_161723" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029</file>
+  <line>8</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>21</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029</file>
+  <line>51</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>11</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029</file>
+  <line>51</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>17</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029</file>
+  <line>52</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>31</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029</file>
+  <line>52</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/build.gradle.kts.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>2</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>2</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>2</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>6</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>16</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>6</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>22</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>7</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontwarn'</description>
+  <highlighted_element>dontwarn</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>8</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontnote'</description>
+  <highlighted_element>dontnote</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>25</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepclassmembers'</description>
+  <highlighted_element>keepclassmembers</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>36</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepnames'</description>
+  <highlighted_element>keepnames</highlighted_element>
+  <language>TEXT</language>
+  <offset>2</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>41</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>16</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>51</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepclasseswithmembers'</description>
+  <highlighted_element>keepclasseswithmembers</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>54</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'keepattributes'</description>
+  <highlighted_element>keepattributes</highlighted_element>
+  <language>TEXT</language>
+  <offset>1</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>60</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontoptimize'</description>
+  <highlighted_element>dontoptimize</highlighted_element>
+  <language>TEXT</language>
+  <offset>3</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029</file>
+  <line>61</line>
+  <module>ClearFrameApp2.app</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/proguard-rules.pro.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dontshrink'</description>
+  <highlighted_element>dontshrink</highlighted_element>
+  <language>TEXT</language>
+  <offset>3</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/androidTest/java/com/clearframe/app/ExampleInstrumentedTest.kt</file>
+  <line>22</line>
+  <module>ClearFrameApp2.app.androidTest</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.ExampleInstrumentedTest void useAppContext()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>kotlin</language>
+  <offset>26</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>224</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void toast(java.lang.String msg)" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>kotlin</language>
+  <offset>43</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt.bak_20251002_164508</file>
+  <line>15</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt.bak_20251002_164508" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'drawscope'</description>
+  <highlighted_element>drawscope</highlighted_element>
+  <language>TEXT</language>
+  <offset>36</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt.bak_20251002_164508</file>
+  <line>70</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt.bak_20251002_164508" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'coords'</description>
+  <highlighted_element>coords</highlighted_element>
+  <language>TEXT</language>
+  <offset>56</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>10</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.UltraliteReflectionTransport" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>30</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>10</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.UltraliteReflectionTransport" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>36</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>21</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.UltraliteReflectionTransport" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>7</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>26</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>26</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>26</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>29</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>27</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>27</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>27</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>29</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>28</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>28</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>28</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>29</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>27</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>30</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>30</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>27</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>30</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>31</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>31</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>27</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>32</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>32</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.UltraliteReflectionTransport classCandidates" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>23</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>123</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport void sendImage(android.graphics.Bitmap bitmap)" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'baos'</description>
+  <highlighted_element>baos</highlighted_element>
+  <language>kotlin</language>
+  <offset>20</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>172</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport void ensureSdk()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>40</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteTransport.kt</file>
+  <line>6</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.UltraliteTransport" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105</file>
+  <line>1</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105</file>
+  <line>7</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>15</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>51</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_20251002_162105" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>57</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113</file>
+  <line>1</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113</file>
+  <line>7</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>15</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>51</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt.bak_restore_20251002_171113" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>57</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/LinkStatus.kt</file>
+  <line>4</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.LinkStatus" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>31</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>8</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.UltraliteSDK" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>23</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.VuzixUltraliteClient" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>27</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>24</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.VuzixUltraliteClient" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>24</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.VuzixUltraliteClient" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>11</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>26</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.VuzixUltraliteClient boolean connect(android.content.Context context)" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>28</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>9</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>31</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>12</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>7</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>13</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat TAG" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>29</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>16</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat SDK_CLS$delegate" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>78</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>16</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat SDK_CLS$delegate" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>84</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>16</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat SDK_CLS$delegate" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>94</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>17</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat LAYOUT_CLS$delegate" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>81</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>17</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat LAYOUT_CLS$delegate" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>87</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>112</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat java.lang.Object findSdkInternal(java.lang.Object any)" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>52</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>38</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.hud.Z100HudMirror getM" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>78</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>70</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>42</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>70</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>48</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>70</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>58</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>75</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>38</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>86</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>59</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>86</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>65</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>86</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>75</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>135</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean ensureInit()" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>17</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>12</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.Z100HudMirror" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>kotlin</language>
+  <offset>36</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>12</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.Z100HudMirror" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>kotlin</language>
+  <offset>42</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114</file>
+  <line>1</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114</file>
+  <line>11</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>11</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114</file>
+  <line>11</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>17</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114</file>
+  <line>13</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>27</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114</file>
+  <line>146</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'LVGL'</description>
+  <highlighted_element>LVGL</highlighted_element>
+  <language>TEXT</language>
+  <offset>25</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114</file>
+  <line>149</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak.20251001_011114" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'lvgl'</description>
+  <highlighted_element>lvgl</highlighted_element>
+  <language>TEXT</language>
+  <offset>20</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832</file>
+  <line>1</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832</file>
+  <line>46</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>7</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832</file>
+  <line>140</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>37</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832</file>
+  <line>140</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251004_160832" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>43</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029</file>
+  <line>1</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029</file>
+  <line>11</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vuzix'</description>
+  <highlighted_element>Vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>47</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029</file>
+  <line>56</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>44</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029</file>
+  <line>56</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>50</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029</file>
+  <line>56</line>
+  <module>ClearFrameApp2.app.main</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt.bak_20251005_222029" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>60</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>1</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'johnl'</description>
+  <highlighted_element>johnl</highlighted_element>
+  <language>TEXT</language>
+  <offset>41</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>2</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'jansi'</description>
+  <highlighted_element>jansi</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>37</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Xuse'</description>
+  <highlighted_element>Xuse</highlighted_element>
+  <language>TEXT</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>133</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'arsc'</description>
+  <highlighted_element>arsc</highlighted_element>
+  <language>TEXT</language>
+  <offset>293</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>202</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Latn'</description>
+  <highlighted_element>Latn</highlighted_element>
+  <language>TEXT</language>
+  <offset>157</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>251</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'anydpi'</description>
+  <highlighted_element>anydpi</highlighted_element>
+  <language>TEXT</language>
+  <offset>95</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>290</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fdce'</description>
+  <highlighted_element>fdce</highlighted_element>
+  <language>TEXT</language>
+  <offset>96</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>290</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>TEXT</language>
+  <offset>116</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>290</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>122</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>294</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cfcf'</description>
+  <highlighted_element>cfcf</highlighted_element>
+  <language>TEXT</language>
+  <offset>93</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>298</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dfeed'</description>
+  <highlighted_element>dfeed</highlighted_element>
+  <language>TEXT</language>
+  <offset>92</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>301</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bdcdc'</description>
+  <highlighted_element>bdcdc</highlighted_element>
+  <language>TEXT</language>
+  <offset>76</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>301</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'edcac'</description>
+  <highlighted_element>edcac</highlighted_element>
+  <language>TEXT</language>
+  <offset>84</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>302</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bdab'</description>
+  <highlighted_element>bdab</highlighted_element>
+  <language>TEXT</language>
+  <offset>71</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>303</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'afabc'</description>
+  <highlighted_element>afabc</highlighted_element>
+  <language>TEXT</language>
+  <offset>86</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>305</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fcfe'</description>
+  <highlighted_element>fcfe</highlighted_element>
+  <language>TEXT</language>
+  <offset>83</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>309</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'efcd'</description>
+  <highlighted_element>efcd</highlighted_element>
+  <language>TEXT</language>
+  <offset>92</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>311</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'eecab'</description>
+  <highlighted_element>eecab</highlighted_element>
+  <language>TEXT</language>
+  <offset>98</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>316</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fcfc'</description>
+  <highlighted_element>fcfc</highlighted_element>
+  <language>TEXT</language>
+  <offset>72</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>317</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cadd'</description>
+  <highlighted_element>cadd</highlighted_element>
+  <language>TEXT</language>
+  <offset>97</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>320</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dacf'</description>
+  <highlighted_element>dacf</highlighted_element>
+  <language>TEXT</language>
+  <offset>98</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>322</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ccfded'</description>
+  <highlighted_element>ccfded</highlighted_element>
+  <language>TEXT</language>
+  <offset>71</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>322</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'feeee'</description>
+  <highlighted_element>feeee</highlighted_element>
+  <language>TEXT</language>
+  <offset>80</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>329</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bccdeb'</description>
+  <highlighted_element>bccdeb</highlighted_element>
+  <language>TEXT</language>
+  <offset>90</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>333</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'acba'</description>
+  <highlighted_element>acba</highlighted_element>
+  <language>TEXT</language>
+  <offset>77</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>334</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cbde'</description>
+  <highlighted_element>cbde</highlighted_element>
+  <language>TEXT</language>
+  <offset>89</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>335</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bded'</description>
+  <highlighted_element>bded</highlighted_element>
+  <language>TEXT</language>
+  <offset>83</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>336</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'deda'</description>
+  <highlighted_element>deda</highlighted_element>
+  <language>TEXT</language>
+  <offset>74</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>336</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'poolingcontainer'</description>
+  <highlighted_element>poolingcontainer</highlighted_element>
+  <language>TEXT</language>
+  <offset>127</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>337</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'efbc'</description>
+  <highlighted_element>efbc</highlighted_element>
+  <language>TEXT</language>
+  <offset>98</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>338</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'efed'</description>
+  <highlighted_element>efed</highlighted_element>
+  <language>TEXT</language>
+  <offset>83</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>339</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cabb'</description>
+  <highlighted_element>cabb</highlighted_element>
+  <language>TEXT</language>
+  <offset>80</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>343</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'profileinstaller'</description>
+  <highlighted_element>profileinstaller</highlighted_element>
+  <language>TEXT</language>
+  <offset>116</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>344</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'efbbb'</description>
+  <highlighted_element>efbbb</highlighted_element>
+  <language>TEXT</language>
+  <offset>87</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>346</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'abde'</description>
+  <highlighted_element>abde</highlighted_element>
+  <language>TEXT</language>
+  <offset>96</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>621</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clearframe'</description>
+  <highlighted_element>clearframe</highlighted_element>
+  <language>TEXT</language>
+  <offset>18</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'feafccdd'</description>
+  <highlighted_element>feafccdd</highlighted_element>
+  <language>TEXT</language>
+  <offset>210</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bbfdccc'</description>
+  <highlighted_element>bbfdccc</highlighted_element>
+  <language>TEXT</language>
+  <offset>230</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cdecf'</description>
+  <highlighted_element>cdecf</highlighted_element>
+  <language>TEXT</language>
+  <offset>557</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cadb'</description>
+  <highlighted_element>cadb</highlighted_element>
+  <language>TEXT</language>
+  <offset>1184</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fbfa'</description>
+  <highlighted_element>fbfa</highlighted_element>
+  <language>TEXT</language>
+  <offset>1957</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'aabe'</description>
+  <highlighted_element>aabe</highlighted_element>
+  <language>TEXT</language>
+  <offset>2088</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'adbc'</description>
+  <highlighted_element>adbc</highlighted_element>
+  <language>TEXT</language>
+  <offset>2102</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fece'</description>
+  <highlighted_element>fece</highlighted_element>
+  <language>TEXT</language>
+  <offset>2235</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bffc'</description>
+  <highlighted_element>bffc</highlighted_element>
+  <language>TEXT</language>
+  <offset>2574</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bdde'</description>
+  <highlighted_element>bdde</highlighted_element>
+  <language>TEXT</language>
+  <offset>2704</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'dbcadfaa'</description>
+  <highlighted_element>dbcadfaa</highlighted_element>
+  <language>TEXT</language>
+  <offset>3029</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bfba'</description>
+  <highlighted_element>bfba</highlighted_element>
+  <language>TEXT</language>
+  <offset>3477</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bfce'</description>
+  <highlighted_element>bfce</highlighted_element>
+  <language>TEXT</language>
+  <offset>3772</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'aecc'</description>
+  <highlighted_element>aecc</highlighted_element>
+  <language>TEXT</language>
+  <offset>4401</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ecfe'</description>
+  <highlighted_element>ecfe</highlighted_element>
+  <language>TEXT</language>
+  <offset>4893</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cecc'</description>
+  <highlighted_element>cecc</highlighted_element>
+  <language>TEXT</language>
+  <offset>5083</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fcac'</description>
+  <highlighted_element>fcac</highlighted_element>
+  <language>TEXT</language>
+  <offset>5706</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'edcacfe'</description>
+  <highlighted_element>edcacfe</highlighted_element>
+  <language>TEXT</language>
+  <offset>6294</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'adbac'</description>
+  <highlighted_element>adbac</highlighted_element>
+  <language>TEXT</language>
+  <offset>6416</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'eedeea'</description>
+  <highlighted_element>eedeea</highlighted_element>
+  <language>TEXT</language>
+  <offset>6554</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cadcffee'</description>
+  <highlighted_element>cadcffee</highlighted_element>
+  <language>TEXT</language>
+  <offset>6739</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fddb'</description>
+  <highlighted_element>fddb</highlighted_element>
+  <language>TEXT</language>
+  <offset>7529</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'efcdc'</description>
+  <highlighted_element>efcdc</highlighted_element>
+  <language>TEXT</language>
+  <offset>7537</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'fbdd'</description>
+  <highlighted_element>fbdd</highlighted_element>
+  <language>TEXT</language>
+  <offset>7999</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ddbdb'</description>
+  <highlighted_element>ddbdb</highlighted_element>
+  <language>TEXT</language>
+  <offset>8468</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>984</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'cddbd'</description>
+  <highlighted_element>cddbd</highlighted_element>
+  <language>TEXT</language>
+  <offset>8889</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>1040</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Ultralite'</description>
+  <highlighted_element>Ultralite</highlighted_element>
+  <language>TEXT</language>
+  <offset>229</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>1115</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Executer'</description>
+  <highlighted_element>Executer</highlighted_element>
+  <language>TEXT</language>
+  <offset>62</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-errors.txt</file>
+  <line>1137</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-errors.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'taskgraph'</description>
+  <highlighted_element>taskgraph</highlighted_element>
+  <language>TEXT</language>
+  <offset>25</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>1</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'johnl'</description>
+  <highlighted_element>johnl</highlighted_element>
+  <language>TEXT</language>
+  <offset>41</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>2</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'jansi'</description>
+  <highlighted_element>jansi</highlighted_element>
+  <language>TEXT</language>
+  <offset>12</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>68</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'twfxlhpj'</description>
+  <highlighted_element>twfxlhpj</highlighted_element>
+  <language>TEXT</language>
+  <offset>38</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>68</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'rquy'</description>
+  <highlighted_element>rquy</highlighted_element>
+  <language>TEXT</language>
+  <offset>50</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>68</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ybeqs'</description>
+  <highlighted_element>ybeqs</highlighted_element>
+  <language>TEXT</language>
+  <offset>55</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>152</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'buildtree'</description>
+  <highlighted_element>buildtree</highlighted_element>
+  <language>TEXT</language>
+  <offset>24</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>199</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'buildprocess'</description>
+  <highlighted_element>buildprocess</highlighted_element>
+  <language>TEXT</language>
+  <offset>24</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/build-log.txt</file>
+  <line>221</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/build-log.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'clientinput'</description>
+  <highlighted_element>clientinput</highlighted_element>
+  <language>TEXT</language>
+  <offset>31</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/diag/assembleDebug.txt</file>
+  <line>33</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/diag/assembleDebug.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'libandroidx'</description>
+  <highlighted_element>libandroidx</highlighted_element>
+  <language>TEXT</language>
+  <offset>69</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/diag/deps-debugRuntimeClasspath.txt</file>
+  <line>76</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/diag/deps-debugRuntimeClasspath.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'profileinstaller'</description>
+  <highlighted_element>profileinstaller</highlighted_element>
+  <language>TEXT</language>
+  <offset>54</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/diag/deps-debugRuntimeClasspath.txt</file>
+  <line>371</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/diag/deps-debugRuntimeClasspath.txt" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'poolingcontainer'</description>
+  <highlighted_element>poolingcontainer</highlighted_element>
+  <language>TEXT</language>
+  <offset>61</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/gradlew.bat</file>
+  <line>25</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/gradlew.bat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'setlocal'</description>
+  <highlighted_element>setlocal</highlighted_element>
+  <language>textmate</language>
+  <offset>24</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/gradlew.bat</file>
+  <line>43</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/gradlew.bat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ERRORLEVEL'</description>
+  <highlighted_element>ERRORLEVEL</highlighted_element>
+  <language>textmate</language>
+  <offset>5</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/gradlew.bat</file>
+  <line>74</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/gradlew.bat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Dorg'</description>
+  <highlighted_element>Dorg</highlighted_element>
+  <language>textmate</language>
+  <offset>60</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/gradlew.bat</file>
+  <line>74</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/gradlew.bat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'appname'</description>
+  <highlighted_element>appname</highlighted_element>
+  <language>textmate</language>
+  <offset>72</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/gradlew.bat</file>
+  <line>87</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/gradlew.bat" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'endlocal'</description>
+  <highlighted_element>endlocal</highlighted_element>
+  <language>textmate</language>
+  <offset>24</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tmp/ultralite/AndroidManifest.xml</file>
+  <line>3</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tmp/ultralite/AndroidManifest.xml" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>XML</language>
+  <offset>17</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tmp/ultralite/AndroidManifest.xml</file>
+  <line>3</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tmp/ultralite/AndroidManifest.xml" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'ultralite'</description>
+  <highlighted_element>ultralite</highlighted_element>
+  <language>XML</language>
+  <offset>23</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tmp/ultralite/AndroidManifest.xml</file>
+  <line>8</line>
+  <module>ClearFrameApp2</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tmp/ultralite/AndroidManifest.xml" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vuzix'</description>
+  <highlighted_element>vuzix</highlighted_element>
+  <language>XML</language>
+  <offset>35</offset>
+  <length>5</length>
+</problem>
+</problems>

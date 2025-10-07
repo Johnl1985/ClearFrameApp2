@@ -1,0 +1,457 @@
+﻿package com.clearframe.app.hud
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas as AndroidCanvas
+import android.graphics.Color as AColor
+import android.graphics.Paint
+import android.util.Log
+import com.clearframe.app.R
+import com.vuzix.ultralite.Layout
+import com.vuzix.ultralite.LVGLImage
+import com.vuzix.ultralite.UltraliteColor
+import com.vuzix.ultralite.UltraliteSDK
+import kotlin.math.min
+
+class Z100HudMirror(
+    private val appContext: Context,
+    private val pixelsPerMeter: Float = 12.5f
+) {
+
+    companion object {
+        fun createClient(context: Context): Z100HudMirror =
+            Z100HudMirror(context.applicationContext)
+
+        private const val TAG = "Z100HudMirror"
+        private const val MAX_W = 640
+        private const val MAX_H = 480
+    }
+
+    private val sdk: UltraliteSDK by lazy { UltraliteSDK.get(appContext) }
+
+    // --- lightweight worker so we never block UI thread ---
+    private val worker = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "Z100HudMirrorWorker").apply { isDaemon = true }
+    }
+
+    @Volatile
+    private var started = false
+
+    /** Try to connect & request control immediately (non-blocking). */
+    fun connect(): Boolean {
+        try {
+            if (!sdk.isControlled) sdk.requestControl()
+        } catch (_: Throwable) { /* ignore */ }
+        Log.d(TAG, "connect(): connected=${safeIsConnected()} controlled=${safeIsControlled()}")
+        return safeIsConnected() && safeIsControlled()
+    }
+
+    fun disconnect() {
+        Log.d(TAG, "disconnect(): no-op for UltraliteSDK")
+    }
+
+    /** Safe to call from UI thread; heavy work happens on our worker. */
+    fun start() {
+        started = true
+        worker.execute {
+            // request control proactively
+            connect()
+
+            // Wait (off the UI thread) and keep re-requesting control
+            if (!waitForControl(maxMillis = 8000)) {
+                Log.w(TAG, "start(): not controlled after extended wait; will try to draw anyway")
+            }
+
+            Log.d(TAG, "pre-draw: connected=${safeIsConnected()} controlled=${safeIsControlled()}")
+
+            // Optional: exercise layouts (some AARs only show canvas on certain layouts)
+            runCatching { tryAllLayoutsAndCommitOnce() }
+                .onFailure { Log.w(TAG, "tryAllLayouts failed: ${it.message}") }
+
+            // Draw your map
+            val mapBmp = BitmapFactory.decodeResource(appContext.resources, R.drawable.school_map)
+            if (mapBmp == null) {
+                Log.w(TAG, "start(): R.drawable.school_map not found or failed to decode")
+                // show a visible test pattern so we know the pipeline works
+                runCatching { sendImage(makeTestBitmap(), showTitle = false) }
+            } else {
+                runCatching { sendImage(mapBmp, showTitle = false) }
+                    .onFailure { t -> Log.e(TAG, "start(): draw failed ${t.message}", t) }
+            }
+        }
+    }
+
+    fun stop() {
+        started = false
+        Log.d(TAG, "stop(): HUD drawing paused.")
+        // no hard shutdown of executor so we can reuse it; it's daemon-threaded
+    }
+
+    fun updateNormalized(nx: Float, ny: Float, headingDeg: Float) {
+        // placeholder for motion-driven overlays; keep non-blocking
+        if (!started) return
+        // Example: schedule lightweight overlay work
+        // worker.execute { /* compose overlay + sendImage(...) */ }
+    }
+
+    fun sendImageRes(resId: Int, showTitle: Boolean = false) {
+        worker.execute {
+            val bmp = BitmapFactory.decodeResource(appContext.resources, resId)
+            if (bmp == null) {
+                Log.w(TAG, "sendImageRes(): resource $resId failed to decode")
+                return@execute
+            }
+            sendImage(bmp, showTitle)
+        }
+    }
+
+    fun sendImage(bitmap: Bitmap, showTitle: Boolean = false) {
+        // ensure we run on our worker
+        if (Thread.currentThread().name != "Z100HudMirrorWorker") {
+            worker.execute { sendImage(bitmap, showTitle) }
+            return
+        }
+
+        if (!safeIsControlled()) {
+            if (!waitForControl(maxMillis = 1500)) {
+                Log.w(TAG, "sendImage(): not controlled, skipping frame")
+                return
+            }
+        }
+
+        try {
+            // Best guess layout; some SDK/AAR builds ignore this
+            setLayoutCompat(sdk, Layout.CANVAS)
+            ensureVisibleCompat()
+
+            val canvas: Any = runCatching { sdk.canvas }.getOrElse {
+                val m = sdk.javaClass.getMethod("getCanvas")
+                m.invoke(sdk)
+            }
+
+            val bg = enforceMaxSize(bitmap)
+
+            // Clear background if API exists
+            runCatching {
+                val clear = canvas.javaClass.getMethod(
+                    "clearBackground",
+                    UltraliteColor::class.java
+                )
+                clear.invoke(canvas, UltraliteColor.BLACK)
+            }
+
+            var drawn = false
+
+            // Preferred LVGL 2-bit path
+            runCatching {
+                val cf2 = LVGLImage::class.java.getField("CF_INDEXED_2_BIT").getInt(null)
+                val lvgl2 = LVGLImage.fromBitmap(bg, cf2)
+                runCatching {
+                    val m = canvas.javaClass.getMethod(
+                        "drawBackground",
+                        LVGLImage::class.java,
+                        Int::class.javaPrimitiveType,
+                        Int::class.javaPrimitiveType
+                    )
+                    m.invoke(canvas, lvgl2, 0, 0)
+                    drawn = true
+                }.onFailure {
+                    runCatching {
+                        val m = canvas.javaClass.getMethod(
+                            "createImage",
+                            LVGLImage::class.java,
+                            Int::class.javaPrimitiveType,
+                            Int::class.javaPrimitiveType
+                        )
+                        m.invoke(canvas, lvgl2, 0, 0)
+                        drawn = true
+                    }
+                }
+            }
+
+            // Fallback LVGL 1-bit if 2-bit path didn’t succeed
+            if (!drawn) {
+                runCatching {
+                    val cf1 = LVGLImage::class.java.getField("CF_INDEXED_1_BIT").getInt(null)
+                    val lvgl1 = LVGLImage.fromBitmap(bg, cf1)
+                    val m = canvas.javaClass.getMethod(
+                        "drawBackground",
+                        LVGLImage::class.java,
+                        Int::class.javaPrimitiveType,
+                        Int::class.javaPrimitiveType
+                    )
+                    m.invoke(canvas, lvgl1, 0, 0)
+                    drawn = true
+                }
+            }
+
+            // Last fallback: raw Bitmap
+            if (!drawn) {
+                runCatching {
+                    val m = canvas.javaClass.getMethod(
+                        "drawBackground",
+                        Bitmap::class.java,
+                        Int::class.javaPrimitiveType,
+                        Int::class.javaPrimitiveType
+                    )
+                    m.invoke(canvas, bg, 0, 0)
+                    drawn = true
+                }.onFailure {
+                    runCatching {
+                        val m = canvas.javaClass.getMethod(
+                            "createImage",
+                            Bitmap::class.java,
+                            Int::class.javaPrimitiveType,
+                            Int::class.javaPrimitiveType
+                        )
+                        m.invoke(canvas, bg, 0, 0)
+                        drawn = true
+                    }
+                }
+            }
+
+            // Commit
+            runCatching {
+                val commitNoArg = canvas.javaClass.getMethod("commit")
+                commitNoArg.invoke(canvas)
+            }.onFailure {
+                runCatching {
+                    val cb = Class.forName("com.vuzix.ultralite.UltraliteSDK\$Canvas\$CommitCallback")
+                    val commitWithCb = canvas.javaClass.getMethod("commit", cb)
+                    commitWithCb.invoke(canvas, null)
+                }.onFailure { t ->
+                    Log.e(TAG, "commit() failed: ${t.message}", t)
+                }
+            }
+
+            Log.d(TAG, "sendImage(): frame committed.")
+        } catch (t: Throwable) {
+            Log.e(TAG, "sendImage() error: ${t.message}", t)
+        }
+    }
+
+    // ----------------- internals -----------------
+
+    private fun safeIsConnected(): Boolean = runCatching { sdk.isConnected }.getOrDefault(false)
+    private fun safeIsControlled(): Boolean = runCatching { sdk.isControlled }.getOrDefault(false)
+
+    /** Wait until we're both connected and controlled, re-requesting periodically (worker thread). */
+    private fun waitForControl(maxMillis: Long): Boolean {
+        val start = System.currentTimeMillis()
+        runCatching { if (!sdk.isControlled) sdk.requestControl() }
+
+        var connected = false
+        var controlled = false
+
+        do {
+            runCatching {
+                connected = sdk.isConnected
+                controlled = sdk.isControlled
+                if (!controlled) sdk.requestControl()
+            }
+            if (connected && controlled) break
+            try { Thread.sleep(200) } catch (_: InterruptedException) {}
+        } while ((System.currentTimeMillis() - start) < maxMillis)
+
+        Log.d(
+            TAG,
+            "waitForControl(): connected=$connected controlled=$controlled after ${System.currentTimeMillis() - start}ms"
+        )
+        return connected && controlled
+    }
+
+    private fun enforceMaxSize(src: Bitmap): Bitmap {
+        if (src.width <= MAX_W && src.height <= MAX_H) return src
+        val sx = MAX_W.toFloat() / src.width
+        val sy = MAX_H.toFloat() / src.height
+        val s = min(sx, sy)
+        val w = (src.width * s).toInt().coerceAtMost(MAX_W)
+        val h = (src.height * s).toInt().coerceAtMost(MAX_H)
+        return Bitmap.createScaledBitmap(src, w, h, true)
+    }
+
+    private fun setLayoutCompat(sdk: UltraliteSDK, layout: Layout) {
+        // Try method(Layout)
+        runCatching {
+            val m = sdk.javaClass.getMethod("setLayout", Layout::class.java)
+            m.invoke(sdk, layout)
+            return
+        }
+        // Try method(Int)
+        runCatching {
+            val m = sdk.javaClass.getMethod("setLayout", Int::class.javaPrimitiveType)
+            m.invoke(sdk, layout.ordinal)
+            return
+        }
+        // Try field assignment
+        runCatching {
+            val f = sdk.javaClass.getDeclaredField("layout")
+            f.isAccessible = true
+            if (f.type == Layout::class.java) f.set(sdk, layout)
+            else if (f.type == Int::class.javaPrimitiveType) f.setInt(sdk, layout.ordinal)
+            return
+        }
+        Log.w(TAG, "setLayoutCompat: unable to set layout via known signatures")
+    }
+
+    /** Best effort to make HUD visible on AARs that gate drawing behind a show/visible flag. */
+    private fun ensureVisibleCompat() {
+        val tried = mutableListOf<String>()
+        val sdkCls = sdk.javaClass
+        val canvas = runCatching { sdk.canvas }.getOrElse {
+            val m = sdkCls.getMethod("getCanvas")
+            m.invoke(sdk)
+        }
+        val cCls = canvas.javaClass
+
+        fun tryCall(cls: Class<*>, name: String) {
+            runCatching {
+                val m = cls.getMethod(name, Boolean::class.javaPrimitiveType)
+                m.invoke(if (cls == sdkCls) sdk else canvas, true)
+                tried += "${cls.simpleName}.$name(true)"
+                return
+            }
+            runCatching {
+                val m = cls.getMethod(name)
+                m.invoke(if (cls == sdkCls) sdk else canvas)
+                tried += "${cls.simpleName}.$name()"
+            }
+        }
+
+        tryCall(sdkCls, "setCanvasVisible")
+        tryCall(sdkCls, "setHudVisible")
+        tryCall(sdkCls, "showCanvas")
+        tryCall(sdkCls, "setVisible")
+        tryCall(sdkCls, "show")
+
+        tryCall(cCls, "setVisible")
+        tryCall(cCls, "show")
+        tryCall(cCls, "enable")
+        tryCall(cCls, "setHudVisible")
+        tryCall(cCls, "setCanvasVisible")
+
+        Log.w(TAG, "ensureVisibleCompat(): tried=$tried")
+    }
+
+    /** Sweep layouts and commit one bold test frame on each (worker thread). */
+    private fun tryAllLayoutsAndCommitOnce() {
+        val values: Array<Layout> = runCatching {
+            @Suppress("UNCHECKED_CAST")
+            Layout::class.java.getMethod("values").invoke(null) as Array<Layout>
+        }.getOrElse {
+            arrayOf(Layout.CANVAS)
+        }
+
+        for (layout in values) {
+            runCatching {
+                setLayoutCompat(sdk, layout)
+                ensureVisibleCompat()
+
+                val canvas: Any = runCatching { sdk.canvas }.getOrElse {
+                    val m = sdk.javaClass.getMethod("getCanvas")
+                    m.invoke(sdk)
+                }
+
+                val bmp = makeTestBitmap()
+
+                // clear if available
+                runCatching {
+                    val clear = canvas.javaClass.getMethod(
+                        "clearBackground",
+                        UltraliteColor::class.java
+                    )
+                    clear.invoke(canvas, UltraliteColor.BLACK)
+                }
+
+                var drawn = false
+
+                // Try LVGL 2-bit / 1-bit then raw
+                runCatching {
+                    val cf2 = LVGLImage::class.java.getField("CF_INDEXED_2_BIT").getInt(null)
+                    val lv2 = LVGLImage.fromBitmap(bmp, cf2)
+                    runCatching {
+                        val m = canvas.javaClass.getMethod(
+                            "drawBackground",
+                            LVGLImage::class.java,
+                            Int::class.javaPrimitiveType,
+                            Int::class.javaPrimitiveType
+                        )
+                        m.invoke(canvas, lv2, 0, 0)
+                        drawn = true
+                    }.onFailure {
+                        runCatching {
+                            val m = canvas.javaClass.getMethod(
+                                "createImage",
+                                LVGLImage::class.java,
+                                Int::class.javaPrimitiveType,
+                                Int::class.javaPrimitiveType
+                            )
+                            m.invoke(canvas, lv2, 0, 0)
+                            drawn = true
+                        }
+                    }
+                }
+
+                if (!drawn) {
+                    runCatching {
+                        val m = canvas.javaClass.getMethod(
+                            "drawBackground",
+                            Bitmap::class.java,
+                            Int::class.javaPrimitiveType,
+                            Int::class.javaPrimitiveType
+                        )
+                        m.invoke(canvas, bmp, 0, 0)
+                        drawn = true
+                    }.onFailure {
+                        runCatching {
+                            val m = canvas.javaClass.getMethod(
+                                "createImage",
+                                Bitmap::class.java,
+                                Int::class.javaPrimitiveType,
+                                Int::class.javaPrimitiveType
+                            )
+                            m.invoke(canvas, bmp, 0, 0)
+                            drawn = true
+                        }
+                    }
+                }
+
+                // Commit
+                runCatching {
+                    val commitNoArg = canvas.javaClass.getMethod("commit")
+                    commitNoArg.invoke(canvas)
+                }.onFailure {
+                    runCatching {
+                        val cb = Class.forName("com.vuzix.ultralite.UltraliteSDK\$Canvas\$CommitCallback")
+                        val commitWithCb = canvas.javaClass.getMethod("commit", cb)
+                        commitWithCb.invoke(canvas, null)
+                    }
+                }
+
+                Log.d(TAG, "tryAllLayouts: committed test frame on layout=${layout.name}")
+            }.onFailure { t ->
+                Log.w(TAG, "tryAllLayouts: layout=${layout.name} failed: ${t.message}")
+            }
+        }
+    }
+
+    private fun makeTestBitmap(): Bitmap {
+        val w = MAX_W
+        val h = MAX_H
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = AndroidCanvas(bmp)
+
+        c.drawColor(AColor.BLACK)
+        val p = Paint().apply {
+            isAntiAlias = true
+            style = Paint.Style.STROKE
+            strokeWidth = 10f
+            color = AColor.GREEN
+        }
+        c.drawLine(0f, 0f, w.toFloat(), h.toFloat(), p)
+        c.drawLine(0f, h.toFloat(), w.toFloat(), 0f, p)
+        c.drawRect(5f, 5f, (w - 5).toFloat(), (h - 5).toFloat(), p)
+        return bmp
+    }
+}

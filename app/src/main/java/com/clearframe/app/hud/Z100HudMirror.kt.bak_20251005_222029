@@ -1,0 +1,97 @@
+﻿package com.clearframe.app.hud
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Point
+import android.util.Log
+import java.lang.reflect.Method
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+
+/** Lightweight, reflection-based streamer for Vuzix Z100. */
+class Z100HudMirror(private val context: Context) {
+
+    private val TAG = "Z100HudMirror"
+    @Volatile private var running = false
+    private val worker = Executors.newSingleThreadExecutor()
+
+    // Reflection handles (all nullable so we can no-op if SDK isn’t present)
+    private var sdk: Any? = null
+    private var canvas: Any? = null
+    private var begin: Method? = null
+    private var commit: Method? = null
+    private var clearBackground: Method? = null
+    private var drawBackgroundBitmap: Method? = null
+
+    init { tryInitReflection() }
+
+    /** Start pushing frames by polling [frameSource] ~15fps. */
+    fun start(frameSource: () -> Bitmap) {
+        if (running) return
+        running = true
+        worker.execute {
+            while (running) {
+                try {
+                    val bmp = frameSource()
+                    pushFrame(bmp)
+                    // ~15 fps; adjust as you like
+                    TimeUnit.MILLISECONDS.sleep(66)
+                } catch (t: Throwable) {
+                    Log.e(TAG, "frame loop error", t)
+                    try { TimeUnit.MILLISECONDS.sleep(200) } catch (_: Throwable) {}
+                }
+            }
+        }
+    }
+
+    /** Stop streaming. */
+    fun stop() {
+        running = false
+    }
+
+    // ——— internals ———
+
+    private fun tryInitReflection() {
+        try {
+            val sdkCls = Class.forName("com.vuzix.ultralite.UltraliteSDK")
+            val canvasCls = Class.forName("com.vuzix.ultralite.graphics.Canvas")
+
+            // UltraliteSDK.get()
+            val get = sdkCls.getMethod("get")
+            sdk = get.invoke(null)
+
+            // Begin/Commit (signatures vary across SDKs; grab what exists)
+            begin = sdkCls.methods.firstOrNull { it.name == "begin" && it.parameterTypes.isEmpty() }
+            commit = canvasCls.methods.firstOrNull { it.name == "commit" && it.parameterTypes.isEmpty() }
+            clearBackground = canvasCls.methods.firstOrNull { it.name == "clearBackground" }
+
+            // drawBackground(Bitmap, Point[]) is the fast path on Z100
+            drawBackgroundBitmap = try {
+                canvasCls.getMethod("drawBackground", Bitmap::class.java, Array<Point>::class.java)
+            } catch (_: Throwable) { null }
+
+            // Prime a canvas instance if begin() is present
+            canvas = begin?.invoke(sdk)
+
+            Log.i(TAG, "Z100HudMirror reflection init done (sdk=${sdk != null}, canvas=${canvas != null})")
+        } catch (t: Throwable) {
+            Log.w(TAG, "Ultralite SDK not present; HUD stream will no-op", t)
+            sdk = null; canvas = null
+        }
+    }
+
+    private fun pushFrame(bmp: Bitmap) {
+        val c = canvas ?: return
+        try {
+            // Clear if available (not strictly needed if we draw full background)
+            try { clearBackground?.invoke(c) } catch (_: Throwable) {}
+
+            // Draw background at origin; commit
+            val zero = Point(0, 0)
+            drawBackgroundBitmap?.invoke(c, bmp, arrayOf(zero))
+            commit?.invoke(c)
+        } catch (_: Throwable) {
+            // Soft-fail (keeps app running even if SDK mismatches)
+        }
+    }
+}

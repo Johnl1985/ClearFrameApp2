@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App theme colors may already exist; keep yours. These are for the icon -->
+    <color name="cf_tan">#FFD6C2A1</color>   <!-- ClearFrame Tan -->
+    <color name="cf_blue">#FF2F6BFF</color>  <!-- Accent Blue -->
+</resources>

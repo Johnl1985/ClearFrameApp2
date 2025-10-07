@@ -1,0 +1,50 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>41</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void onClickStartHud(android.view.View v)" />
+  <problem_class id="RedundantSuppression" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Redundant suppression</problem_class>
+  <hints>
+    <hint value="UNUSED_PARAMETER;kotlin" />
+  </hints>
+  <description>Redundant suppression</description>
+  <highlighted_element>@Suppress(&quot;UNUSED_PARAMETER&quot;) v: View? = null</highlighted_element>
+  <language>kotlin</language>
+  <offset>24</offset>
+  <length>45</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>44</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void onClickPushCheckerboard(android.view.View v)" />
+  <problem_class id="RedundantSuppression" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Redundant suppression</problem_class>
+  <hints>
+    <hint value="UNUSED_PARAMETER;kotlin" />
+  </hints>
+  <description>Redundant suppression</description>
+  <highlighted_element>@Suppress(&quot;UNUSED_PARAMETER&quot;) v: View? = null</highlighted_element>
+  <language>kotlin</language>
+  <offset>32</offset>
+  <length>45</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>47</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void onClickPushMap(android.view.View v)" />
+  <problem_class id="RedundantSuppression" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Redundant suppression</problem_class>
+  <hints>
+    <hint value="UNUSED_PARAMETER;kotlin" />
+  </hints>
+  <description>Redundant suppression</description>
+  <highlighted_element>@Suppress(&quot;UNUSED_PARAMETER&quot;) v: View? = null</highlighted_element>
+  <language>kotlin</language>
+  <offset>23</offset>
+  <length>45</length>
+</problem>
+</problems>

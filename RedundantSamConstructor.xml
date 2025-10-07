@@ -1,0 +1,15 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>341</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror void requestAckIfAvailable()" />
+  <problem_class id="RedundantSamConstructor" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Redundant SAM constructor</problem_class>
+  <description>Redundant SAM constructor</description>
+  <highlighted_element>InvocationHandler</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>17</length>
+</problem>
+</problems>

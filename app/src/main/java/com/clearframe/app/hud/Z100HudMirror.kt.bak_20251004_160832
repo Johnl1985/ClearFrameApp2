@@ -1,0 +1,204 @@
+﻿package com.clearframe.app.hud
+
+package com.clearframe.app
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas as AndroidCanvas
+import android.graphics.Color
+import android.graphics.Point
+import android.util.Log
+import kotlinx.coroutines.*
+import java.lang.reflect.Array as JArray
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+/**
+ * Pushes bitmaps (your map) to Z100 using the safe drawBackground(Bitmap, Point[]) + commit() path.
+ * Avoids the XY overload that was throwing "x must be >= 0".
+ * Letterboxes/centers any source bitmap into the Z100 canvas (reads size from SDK if available).
+ */
+class Z100HudMirror(
+    private val appContext: Context,
+    externalScope: CoroutineScope? = null,
+    private val autoRequestControl: Boolean = true,
+    private val maxFps: Int = 8,
+) {
+
+    companion object {
+        private const val TAG = "Z100HudMirror"
+        private const val DEFAULT_W = 640
+        private const val DEFAULT_H = 400
+    }
+
+    private val parentJob = SupervisorJob()
+    private val exceptionHandler = CoroutineExceptionHandler { _, e ->
+        Log.e(TAG, "uncaught in stream: ${e.message}", e)
+    }
+    private val scope: CoroutineScope =
+        externalScope ?: CoroutineScope(Dispatchers.IO + parentJob + exceptionHandler)
+
+    private var streamingJob: Job? = null
+    private var requestedControl = false
+    private var frameCounter = 0
+
+    // Ultralite reflection
+    private val sdkInstance: Any by lazy { getSdk() }
+    private val canvasInstance: Any by lazy { getCanvas(sdkInstance) }
+    private val commitMethod by lazy { canvasInstance.javaClass.getMethod("commit") }
+    private val drawBgPointMethod by lazy {
+        canvasInstance.javaClass.getMethod(
+            "drawBackground",
+            Bitmap::class.java,
+            pointArrayType()
+        )
+    }
+
+    private fun isConnected(): Boolean =
+        (sdkInstance.javaClass.getMethod("isConnected").invoke(sdkInstance) as Boolean)
+
+    private fun isControlledByMe(): Boolean =
+        (sdkInstance.javaClass.getMethod("isControlledByMe").invoke(sdkInstance) as Boolean)
+
+    private fun requestControl(): Boolean =
+        (sdkInstance.javaClass.getMethod("requestControl").invoke(sdkInstance) as Boolean)
+
+    fun start(frameProvider: () -> Bitmap) {
+        if (streamingJob?.isActive == true) {
+            Log.i(TAG, "stream already running")
+            return
+        }
+
+        val (cw, ch) = readCanvasSizeOrDefault(sdkInstance)
+        Log.i(TAG, "Using background path: drawBackground(Bitmap, Point[]) + commit()")
+        Log.i(TAG, "Canvas target size: ${cw}x${ch}")
+
+        val ptsArray = buildFullCanvasPointsArray(cw, ch)
+        val frameDelayMs = (1000.0 / maxFps).toLong().coerceAtLeast(1L)
+
+        streamingJob = scope.launch {
+            while (isActive) {
+                try {
+                    if (!isConnected()) { delay(250); continue }
+                    if (autoRequestControl && !isControlledByMe() && !requestedControl) {
+                        runCatching { requestControl() }
+                            .onSuccess { ok -> requestedControl = ok; Log.i(TAG, "requestControl() -> $ok") }
+                            .onFailure { t -> Log.w(TAG, "requestControl failed: ${t.message}") }
+                    }
+
+                    val src = try { frameProvider() } catch (t: Throwable) {
+                        Log.w(TAG, "frameProvider error: ${t.message}")
+                        delay(frameDelayMs); continue
+                    }
+
+                    val framed = try { centerFitBitmap(src, cw, ch) } catch (t: Throwable) {
+                        Log.w(TAG, "scale/letterbox failed: ${t.message}")
+                        runCatching { if (!src.isRecycled) src.recycle() }
+                        delay(frameDelayMs); continue
+                    }
+
+                    val id = ++frameCounter
+                    Log.i(TAG, "frame #$id -> ${framed.width}x${framed.height} targeting ${cw}x${ch}")
+
+                    try {
+                        val ok = (drawBgPointMethod.invoke(canvasInstance, framed, ptsArray) as Boolean)
+                        Log.i(TAG, "frame #$id drawBackground ok=$ok")
+                        commitMethod.invoke(canvasInstance)
+                        Log.i(TAG, "frame #$id commit ok")
+                    } catch (iae: IllegalArgumentException) {
+                        Log.e(TAG, "frame #$id draw/commit IAE: ${iae.message}", iae)
+                        Log.w(TAG, "stream loop error: ${iae.message}")
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "frame #$id draw/commit failed: ${t.message}", t)
+                        Log.w(TAG, "stream loop error: ${t.message}")
+                    } finally {
+                        safeRecycle(framed, src)
+                    }
+
+                    delay(frameDelayMs)
+                } catch (_: CancellationException) {
+                    break
+                } catch (t: Throwable) {
+                    Log.w(TAG, "stream loop error: ${t.message}")
+                    delay(150)
+                }
+            }
+        }
+    }
+
+    fun stop() {
+        streamingJob?.cancel()
+        streamingJob = null
+        requestedControl = false
+        Log.i(TAG, "stream stopped")
+    }
+
+    fun isRunning(): Boolean = streamingJob?.isActive == true
+
+    private fun getSdk(): Any {
+        val cls = Class.forName("com.vuzix.ultralite.impl.UltraliteSDKImpl")
+        val get = cls.getMethod("get", Context::class.java)
+        val sdk = get.invoke(null, appContext) ?: error("UltraliteSDKImpl.get(context) returned null")
+        Log.i(TAG, "SDK class: ${sdk.javaClass.name}")
+        return sdk
+    }
+
+    private fun getCanvas(sdk: Any): Any {
+        val canvas = sdk.javaClass.getMethod("getCanvas").invoke(sdk)
+            ?: error("UltraliteSDK.getCanvas() returned null")
+        Log.i(TAG, "Canvas class: ${canvas.javaClass.name}")
+        return canvas
+    }
+
+    private fun readCanvasSizeOrDefault(sdk: Any): Pair<Int, Int> {
+        return try {
+            val layout = sdk.javaClass.getMethod("getLayout").invoke(sdk)
+            if (layout != null) {
+                val w = (layout.javaClass.getMethod("getWidth").invoke(layout) as Int)
+                val h = (layout.javaClass.getMethod("getHeight").invoke(layout) as Int)
+                w to h
+            } else DEFAULT_W to DEFAULT_H
+        } catch (_: Throwable) {
+            DEFAULT_W to DEFAULT_H
+        }
+    }
+
+    private fun pointArrayType(): Class<*> =
+        JArray.newInstance(Point::class.java, 0).javaClass
+
+    private fun buildFullCanvasPointsArray(w: Int, h: Int): Any {
+        val arr = JArray.newInstance(Point::class.java, 4)
+        JArray.set(arr, 0, Point(0, 0))
+        JArray.set(arr, 1, Point(w - 1, 0))
+        JArray.set(arr, 2, Point(w - 1, h - 1))
+        JArray.set(arr, 3, Point(0, h - 1))
+        return arr
+    }
+
+    private fun centerFitBitmap(src: Bitmap, tw: Int, th: Int): Bitmap {
+        if (src.width == tw && src.height == th) return src
+        val scale = min(tw.toFloat() / src.width, th.toFloat() / src.height)
+        val w = max(1, (src.width * scale).roundToInt())
+        val h = max(1, (src.height * scale).roundToInt())
+
+        val scaled = Bitmap.createScaledBitmap(src, w, h, true)
+        val out = Bitmap.createBitmap(tw, th, Bitmap.Config.ARGB_8888)
+        val c = AndroidCanvas(out)
+        c.drawColor(Color.BLACK)
+        val dx = ((tw - w) / 2f)
+        val dy = ((th - h) / 2f)
+        c.drawBitmap(scaled, dx, dy, null)
+
+        if (scaled !== src && !scaled.isRecycled) scaled.recycle()
+        return out
+    }
+
+    private fun safeRecycle(vararg bitmaps: Bitmap) {
+        bitmaps.forEach {
+            runCatching { if (!it.isRecycled) it.recycle() }
+        }
+    }
+}
+
+

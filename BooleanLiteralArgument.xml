@@ -1,0 +1,41 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>133</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport com.clearframe.app.hud.LinkStatus status()" />
+  <problem_class id="BooleanLiteralArgument" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Boolean literal argument without parameter name</problem_class>
+  <description>Boolean literal argument without a parameter name</description>
+  <highlighted_element>false</highlighted_element>
+  <language>kotlin</language>
+  <offset>41</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>133</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport com.clearframe.app.hud.LinkStatus status()" />
+  <problem_class id="BooleanLiteralArgument" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Boolean literal argument without parameter name</problem_class>
+  <description>Boolean literal argument without a parameter name</description>
+  <highlighted_element>false</highlighted_element>
+  <language>kotlin</language>
+  <offset>48</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>133</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport com.clearframe.app.hud.LinkStatus status()" />
+  <problem_class id="BooleanLiteralArgument" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Boolean literal argument without parameter name</problem_class>
+  <description>Boolean literal argument without a parameter name</description>
+  <highlighted_element>false</highlighted_element>
+  <language>kotlin</language>
+  <offset>55</offset>
+  <length>5</length>
+</problem>
+</problems>

@@ -1,0 +1,548 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>41</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void onClickStartHud(android.view.View v)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;onClickStartHud&quot; is never used</description>
+  <highlighted_element>onClickStartHud</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>44</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void onClickPushCheckerboard(android.view.View v)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;onClickPushCheckerboard&quot; is never used</description>
+  <highlighted_element>onClickPushCheckerboard</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>23</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MainActivity.kt</file>
+  <line>47</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MainActivity void onClickPushMap(android.view.View v)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;onClickPushMap&quot; is never used</description>
+  <highlighted_element>onClickPushMap</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MapViewModel.kt</file>
+  <line>17</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.MapViewModel" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Class &quot;MapViewModel&quot; is never used</description>
+  <highlighted_element>MapViewModel</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MapViewModel.kt</file>
+  <line>19</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="field" FQNAME="com.clearframe.app.MapViewModel state" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;state&quot; is never used</description>
+  <highlighted_element>state</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MapViewModel.kt</file>
+  <line>21</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MapViewModel void toggleArmed()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;toggleArmed&quot; is never used</description>
+  <highlighted_element>toggleArmed</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MapViewModel.kt</file>
+  <line>23</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MapViewModel void alignForward(float currentYawDeg)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;alignForward&quot; is never used</description>
+  <highlighted_element>alignForward</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MapViewModel.kt</file>
+  <line>29</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MapViewModel void nudgeBy(float dxPx, float dyPx, int mapW, int mapH)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;nudgeBy&quot; is never used</description>
+  <highlighted_element>nudgeBy</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MapViewModel.kt</file>
+  <line>39</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MapViewModel void onYawDegrees(float yaw)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;onYawDegrees&quot; is never used</description>
+  <highlighted_element>onYawDegrees</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MotionTracker.kt</file>
+  <line>15</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.MotionTracker" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Class &quot;MotionTracker&quot; is never used</description>
+  <highlighted_element>MotionTracker</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MotionTracker.kt</file>
+  <line>42</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MotionTracker void start()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;start&quot; is never used</description>
+  <highlighted_element>start</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MotionTracker.kt</file>
+  <line>66</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MotionTracker void stop()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;stop&quot; is never used</description>
+  <highlighted_element>stop</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/PixelConverters.kt</file>
+  <line>8</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.PixelConverters" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Object &quot;PixelConverters&quot; is never used</description>
+  <highlighted_element>PixelConverters</highlighted_element>
+  <language>kotlin</language>
+  <offset>7</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/PixelConverters.kt</file>
+  <line>11</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.PixelConverters java.nio.ByteBuffer argb8888ToRgb565(android.graphics.Bitmap bmp)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;argb8888ToRgb565&quot; is never used</description>
+  <highlighted_element>argb8888ToRgb565</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>16</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/PixelConverters.kt</file>
+  <line>32</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.PixelConverters java.nio.ByteBuffer argb8888ToA8(android.graphics.Bitmap bmp)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;argb8888ToA8&quot; is never used</description>
+  <highlighted_element>argb8888ToA8</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/PixelConverters.kt</file>
+  <line>50</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.PixelConverters android.graphics.Bitmap scaleTo(android.graphics.Bitmap bmp, int targetW, int targetH)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;scaleTo&quot; is never used</description>
+  <highlighted_element>scaleTo</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>21</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.UltraliteReflectionTransport" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Object &quot;UltraliteReflectionTransport&quot; is never used</description>
+  <highlighted_element>UltraliteReflectionTransport</highlighted_element>
+  <language>kotlin</language>
+  <offset>7</offset>
+  <length>28</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>65</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport boolean connect(android.content.Context context)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;connect&quot; is never used</description>
+  <highlighted_element>connect</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>92</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport boolean requestControl()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;requestControl&quot; is never used</description>
+  <highlighted_element>requestControl</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>99</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport void pingText(java.lang.String title, java.lang.String msg)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;pingText&quot; is never used</description>
+  <highlighted_element>pingText</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>114</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport void sendImage(android.graphics.Bitmap bitmap)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;sendImage&quot; is never used</description>
+  <highlighted_element>sendImage</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteReflectionTransport.kt</file>
+  <line>143</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.UltraliteReflectionTransport void disconnect()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;disconnect&quot; is never used</description>
+  <highlighted_element>disconnect</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/UltraliteTransport.kt</file>
+  <line>14</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.LogTransport" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Class &quot;LogTransport&quot; is never used</description>
+  <highlighted_element>LogTransport</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt</file>
+  <line>8</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.HudLayoutBootstrap" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Object &quot;HudLayoutBootstrap&quot; is never used</description>
+  <highlighted_element>HudLayoutBootstrap</highlighted_element>
+  <language>kotlin</language>
+  <offset>7</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt</file>
+  <line>11</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudLayoutBootstrap android.graphics.Point[] normalize(android.graphics.Point[] points)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;normalize&quot; is never used</description>
+  <highlighted_element>normalize</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt</file>
+  <line>17</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudLayoutBootstrap android.graphics.Point[] fullFrame(int width, int height)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;fullFrame&quot; is never used</description>
+  <highlighted_element>fullFrame</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudLayoutBootstrap.kt</file>
+  <line>26</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudLayoutBootstrap android.graphics.Point[] ensureTri(android.graphics.Point[] points)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;ensureTri&quot; is never used</description>
+  <highlighted_element>ensureTri</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt</file>
+  <line>18</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.HudMirrorRenderer" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Class &quot;HudMirrorRenderer&quot; is never used</description>
+  <highlighted_element>HudMirrorRenderer</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/HudMirrorRenderer.kt</file>
+  <line>44</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.HudMirrorRenderer android.graphics.Bitmap buildFrame(float posXpx, float posYpx, float headingRadClockwise)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;buildFrame&quot; is never used</description>
+  <highlighted_element>buildFrame</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>15</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.LogOnlyClient" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Class &quot;LogOnlyClient&quot; is never used</description>
+  <highlighted_element>LogOnlyClient</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteClient.kt</file>
+  <line>24</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.VuzixUltraliteClient" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Class &quot;VuzixUltraliteClient&quot; is never used</description>
+  <highlighted_element>VuzixUltraliteClient</highlighted_element>
+  <language>kotlin</language>
+  <offset>6</offset>
+  <length>20</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>12</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="class" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Object &quot;UltraliteLayoutCompat&quot; is never used</description>
+  <highlighted_element>UltraliteLayoutCompat</highlighted_element>
+  <language>kotlin</language>
+  <offset>7</offset>
+  <length>21</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>22</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat boolean applyLayout(java.lang.Object target, java.lang.Object layout)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;applyLayout&quot; is never used</description>
+  <highlighted_element>applyLayout</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>42</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat boolean ensureVisible(java.lang.Object target)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;ensureVisible&quot; is never used</description>
+  <highlighted_element>ensureVisible</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>57</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat void dumpApi(java.lang.String label, java.lang.Object target)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;dumpApi&quot; is never used</description>
+  <highlighted_element>dumpApi</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>76</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat java.lang.Object findCanvas(java.lang.Object any)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;findCanvas&quot; is never used</description>
+  <highlighted_element>findCanvas</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/UltraliteLayoutCompat.kt</file>
+  <line>79</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.UltraliteLayoutCompat java.lang.Object findOuterSdk(java.lang.Object inner)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;findOuterSdk&quot; is never used</description>
+  <highlighted_element>findOuterSdk</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>241</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean start()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;start&quot; is never used</description>
+  <highlighted_element>start</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>275</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror void stop()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;stop&quot; is never used</description>
+  <highlighted_element>stop</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>284</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror boolean pushBitmapAtOrigin(android.graphics.Bitmap bitmap)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;pushBitmapAtOrigin&quot; is never used</description>
+  <highlighted_element>pushBitmapAtOrigin</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/hud/Z100HudMirror.kt</file>
+  <line>328</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.hud</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.hud.Z100HudMirror void sendTextOnce(java.lang.String text)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;sendTextOnce&quot; is never used</description>
+  <highlighted_element>sendTextOnce</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/ui/theme/Theme.kt</file>
+  <line>37</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app.ui.theme</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.ui.theme.ThemeKt void ClearFrameAppTheme(boolean darkTheme, boolean dynamicColor, androidx.compose.runtime.internal.ComposableFunction0&lt;kotlin.Unit&gt; content)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;ClearFrameAppTheme&quot; is never used</description>
+  <highlighted_element>ClearFrameAppTheme</highlighted_element>
+  <language>kotlin</language>
+  <offset>4</offset>
+  <length>18</length>
+</problem>
+</problems>

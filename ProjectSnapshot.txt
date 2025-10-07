@@ -1,0 +1,1236 @@
+--- FILE: settings.gradle.kts ---
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // <<< THIS BLOCK IS THE FIX >>>
+        flatDir {
+            dirs("app/libs")
+        }
+    }
+}
+rootProject.name = "ClearFrameApp2"
+include(":app")
+
+
+
+--- FILE: build.gradle.kts ---
+plugins {
+    id("com.android.application") version "8.6.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.20" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.20" apply false
+}
+
+
+
+--- FILE: gradle.properties ---
+org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8
+kotlin.code.style=official
+android.useAndroidX=true
+android.nonTransitiveRClass=true
+
+
+
+--- FILE: app/build.gradle.kts ---
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "com.clearframe.app"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.clearframe.app"
+        minSdk = 30
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    // Local Vuzix Ultralite AAR - <<< THIS LINE IS THE FIX >>>
+    implementation(files("libs/vuzix-ultralite.aar"))
+
+    // Compose (1.7.x via BOM)
+    implementation(platform("androidx.compose:compose-bom:2024.09.02"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.9.2")
+    debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // Google Location
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.4")
+
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation(platform("androidx.compose:compose-bom:2024.09.02"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+}
+
+
+
+--- FILE: app/proguard-rules.pro ---
+# Vuzix Ultralite SDK keep rules (from Vuzix Speech SDK docs and R8 reflection guidelines)
+-keep class com.vuzix.ultralite.** { *; }
+-dontwarn com.vuzix.ultralite.**
+-dontnote com.vuzix.ultralite.**
+
+# Keep specific entry points for reflection (e.g., UltraliteSDK.getInstance, requestControl)
+-keep class com.vuzix.ultralite.UltraliteSDK { *; }
+-keep class com.vuzix.ultralite.UltraliteReflectionTransport { *; }
+-keep class com.vuzix.ultralite.Z100HudMirror { *; }
+
+# Keep native methods and annotations (essential for SDK JNI calls)
+-keepclasseswithmembers class * {
+    native <methods>;
+    @com.vuzix.ultralite.* <methods>;
+}
+-keepattributes *Annotation*,RuntimeVisibleAnnotations,Signature,EnclosingMethod,InnerClasses
+
+# Keep your HUD reflection classes
+-keep class com.clearframe.app.hud.** { *; }
+-dontwarn com.clearframe.app.hud.**
+
+# Preserve Compose state lists (fixes lock verification warnings)
+-keep class androidx.compose.runtime.snapshots.SnapshotStateList { *; }
+-dontwarn androidx.compose.runtime.snapshots.**
+
+# General reflection safety (R8 docs recommendation)
+-dontoptimize  # Prevents code rewriting that breaks reflection
+-keepclassmembers class ** {
+    @java.lang.reflect.* <methods>;
+}
+
+# Vuzix-specific from Speech SDK (extrapolated for Ultralite)
+-keep class com.vuzix.sdk.** { *; }
+-dontwarn com.vuzix.sdk.**
+
+
+
+--- FILE: app/src/main/AndroidManifest.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Optional but useful hints -->
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- Runtime permissions your code requests -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- Android 13+ notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Bluetooth (Android 12+ requires these; pre-12 uses classic BLUETOOTH perms) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <!-- Legacy Bluetooth (ignored on 12+ but harmless to keep for older devices) -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <application
+        android:label="ClearFrame"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="true"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
+
+
+
+--- FILE: app\src\androidTest\java\com\clearframe\app\ExampleInstrumentedTest.kt ---
+package com.clearframe.app
+
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.ext.junit.runners.AndroidJUnit4
+
+import org.junit.Test
+import org.junit.runner.RunWith
+
+import org.junit.Assert.*
+
+/**
+ * Instrumented test, which will execute on an Android device.
+ *
+ * See [testing documentation](http://d.android.com/tools/testing).
+ */
+@RunWith(AndroidJUnit4::class)
+class ExampleInstrumentedTest {
+    @Test
+    fun useAppContext() {
+        // Context of the app under test.
+        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
+        assertEquals("com.clearframe.app", appContext.packageName)
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\hud\HudMirrorRenderer.kt ---
+package com.clearframe.app.hud
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
+import kotlin.math.max
+
+class HudMirrorRenderer(
+    private val baseMap: Bitmap,
+    private val pixelsPerMeter: Float,
+    private val hudWidth: Int = 256,
+    private val hudHeight: Int = 128,
+    private val windowMetersW: Float = 20f,
+    private val windowMetersH: Float = 10f,
+) {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE
+        style = Paint.Style.STROKE
+        strokeWidth = 3f
+    }
+
+    fun buildFrame(posXpx: Float, posYpx: Float, headingRadClockwise: Float): Bitmap {
+        val winWpx = max(32f, pixelsPerMeter * windowMetersW)
+        val winHpx = max(32f, pixelsPerMeter * windowMetersH)
+
+        var left = (posXpx - winWpx / 2f)
+        var top = (posYpx - winHpx / 2f)
+        var right = left + winWpx
+        var bottom = top + winHpx
+
+        if (left < 0) { right -= left; left = 0f }
+        if (top < 0) { bottom -= top; top = 0f }
+        if (right > baseMap.width) { left -= (right - baseMap.width); right = baseMap.width.toFloat() }
+        if (bottom > baseMap.height) { top -= (bottom - baseMap.height); bottom = baseMap.height.toFloat() }
+
+        val cropW = (right - left).toInt().coerceAtLeast(1)
+        val cropH = (bottom - top).toInt().coerceAtLeast(1)
+        val crop = Bitmap.createBitmap(baseMap, left.toInt(), top.toInt(), cropW, cropH)
+        val scaled = Bitmap.createScaledBitmap(crop, hudWidth, hudHeight, true)
+        crop.recycle()
+
+        val frame = Bitmap.createBitmap(hudWidth, hudHeight, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(frame)
+        canvas.drawColor(Color.BLACK)
+        canvas.drawBitmap(scaled, 0f, 0f, null)
+        scaled.recycle()
+
+        val cx = hudWidth / 2f
+        val cy = hudHeight / 2f
+        val size = kotlin.math.min(hudWidth, hudHeight) * 0.22f
+        val path = Path().apply {
+            moveTo(cx, cy - size)
+            lineTo(cx - size * 0.6f, cy + size * 0.7f)
+            lineTo(cx + size * 0.6f, cy + size * 0.7f)
+            close()
+        }
+        canvas.save()
+        canvas.rotate(Math.toDegrees(headingRadClockwise.toDouble()).toFloat(), cx, cy)
+        canvas.drawPath(path, paint)
+        canvas.restore()
+        return frame
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\hud\LinkStatus.kt ---
+package com.clearframe.app.hud
+
+/**
+ * Simple value object for the Vuzix link state.
+ * Keep exactly one definition of this class in the project.
+ */
+data class LinkStatus(
+    val connected: Boolean = false,
+    val linked: Boolean = false,
+    val controlledByMe: Boolean = false
+)
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\hud\UltraliteClient.kt ---
+package com.clearframe.app.hud
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.util.Log
+
+/** Abstraction so the app compiles without the vendor SDK. */
+interface UltraliteClient {
+    fun connect(context: Context): Boolean
+    fun sendImage(frame: Bitmap)
+    fun disconnect()
+}
+
+/** Default no-SDK client: logs instead of sending to glasses. */
+class LogOnlyClient : UltraliteClient {
+    override fun connect(context: Context) = true
+    override fun sendImage(frame: Bitmap) {
+        Log.d("Z100HUD", "frame ${frame.width}x${frame.height} sent (log-only)")
+    }
+    override fun disconnect() {}
+}
+
+/** Placeholder for a real Vuzix client. */
+class VuzixUltraliteClient : UltraliteClient {
+    override fun connect(context: Context): Boolean {
+        // TODO: Initialize Ultralite SDK, requestControl(), return true on success
+        return false
+    }
+    override fun sendImage(frame: Bitmap) {
+        // TODO: sdk.sendImage(frame)
+    }
+    override fun disconnect() {
+        // TODO: sdk.disconnect()
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\hud\Z100HudMirror.kt ---
+package com.clearframe.app.hud
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import com.clearframe.app.R
+
+class Z100HudMirror(
+    private val context: Context,
+    pixelsPerMeter: Float,
+) {
+    private val client: UltraliteClient = VuzixUltraliteClient()
+    private val mapBitmap by lazy { BitmapFactory.decodeResource(context.resources, R.drawable.school_map) }
+    private val renderer = HudMirrorRenderer(mapBitmap, pixelsPerMeter)
+    private var lastSentMs = 0L
+
+    fun start() {
+        client.connect(context)
+    }
+
+    fun stop() {
+        client.disconnect()
+    }
+
+    fun updateNormalized(nx: Float, ny: Float, headingDeg: Float) {
+        val now = System.currentTimeMillis()
+        if (now - lastSentMs < 300) return // Throttle to ~3 FPS
+        lastSentMs = now
+
+        val xPx = nx.coerceIn(0f, 1f) * mapBitmap.width
+        val yPx = ny.coerceIn(0f, 1f) * mapBitmap.height
+        val headingRad = Math.toRadians(headingDeg.toDouble()).toFloat()
+        val frame = renderer.buildFrame(xPx, yPx, headingRad)
+        client.sendImage(frame)
+        frame.recycle()
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\ui\theme\Color.kt ---
+package com.clearframe.app.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val Purple80 = Color(0xFFD0BCFF)
+val PurpleGrey80 = Color(0xFFCCC2DC)
+val Pink80 = Color(0xFFEFB8C8)
+
+val Purple40 = Color(0xFF6650a4)
+val PurpleGrey40 = Color(0xFF625b71)
+val Pink40 = Color(0xFF7D5260)
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\ui\theme\Theme.kt ---
+package com.clearframe.app.ui.theme
+
+import android.app.Activity
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+
+private val DarkColorScheme = darkColorScheme(
+    primary = Purple80,
+    secondary = PurpleGrey80,
+    tertiary = Pink80
+)
+
+private val LightColorScheme = lightColorScheme(
+    primary = Purple40,
+    secondary = PurpleGrey40,
+    tertiary = Pink40
+
+    /* Other default colors to override
+    background = Color(0xFFFFFBFE),
+    surface = Color(0xFFFFFBFE),
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onTertiary = Color.White,
+    onBackground = Color(0xFF1C1B1F),
+    onSurface = Color(0xFF1C1B1F),
+    */
+)
+
+@Composable
+fun ClearFrameAppTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    // Dynamic color is available on Android 12+
+    dynamicColor: Boolean = true,
+    content: @Composable () -> Unit
+) {
+    val colorScheme = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            val context = LocalContext.current
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+
+        darkTheme -> DarkColorScheme
+        else -> LightColorScheme
+    }
+
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        content = content
+    )
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\ui\theme\Type.kt ---
+package com.clearframe.app.ui.theme
+
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+// Set of Material typography styles to start with
+val Typography = Typography(
+    bodyLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp,
+        lineHeight = 24.sp,
+        letterSpacing = 0.5.sp
+    )
+    /* Other default text styles to override
+    titleLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
+        letterSpacing = 0.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.5.sp
+    )
+    */
+)
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\ClearFrameApp.kt ---
+package com.clearframe.app
+
+import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
+
+/**
+ * Ensures a notification channel exists as soon as the app starts.
+ * This makes the system "Allow notifications" toggle available on Samsung.
+ */
+class ClearFrameApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        if (Build.VERSION.SDK_INT >= 26) {
+            val mgr = getSystemService(NotificationManager::class.java)
+            val ch = NotificationChannel(
+                "cf_default",          // keep this id; the app will use it for debug pings
+                "ClearFrame",          // visible name in system settings
+                NotificationManager.IMPORTANCE_HIGH
+            )
+            mgr.createNotificationChannel(ch)
+        }
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\MainActivity.kt ---
+package com.clearframe.app
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlin.math.min
+
+private const val LOCK_X_FRACTION = 0.3758f
+private const val LOCK_Y_FRACTION = 0.8111f
+
+class MainActivity : ComponentActivity() {
+
+    private val vm: MapViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // We start tracking when the "ARM" button is pressed for the first time
+        setContent {
+            MaterialTheme {
+                Surface(Modifier.fillMaxSize(), color = Color.Black) {
+                    MapScreen(vm)
+                }
+            }
+        }
+    }
+
+    // Life-cycle is now managed by the ViewModel's toggleArmState function
+}
+
+@Composable
+private fun MapScreen(vm: MapViewModel) {
+    val state by vm.uiState.collectAsStateWithLifecycle()
+
+    // When the screen first appears, align the marker
+    LaunchedEffect(Unit) {
+        vm.alignForwardAtLock()
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().weight(1f).background(Color.DarkGray),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.school_map),
+                contentDescription = "Map",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
+            )
+            Canvas(Modifier.fillMaxSize()) {
+                val side = min(size.width, size.height)
+                val mapLeft = (size.width - side) / 2f
+                val mapTop = (size.height - side) / 2f
+
+                val lockPos = Offset(x = mapLeft + LOCK_X_FRACTION * side, y = mapTop + LOCK_Y_FRACTION * side)
+                drawCircle(color = Color.Red, radius = 10f, center = lockPos)
+
+                val userPos = Offset(x = mapLeft + state.posX * side, y = mapTop + state.posY * side)
+                drawTriangle(center = userPos, color = Color.Cyan, rotationDeg = state.headingForMove)
+            }
+        }
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                text = if (state.isArmed) "STATUS: ARMED" else "STATUS: DISARMED",
+                fontWeight = FontWeight.Bold
+            )
+            Text("Heading: ${state.headingForMove.toInt()}°")
+        }
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Button(onClick = { vm.alignForwardAtLock() }, modifier = Modifier.weight(1f)) {
+                Text("ALIGN FORWARD")
+            }
+            Button(onClick = { vm.toggleArmState() }, modifier = Modifier.weight(1f)) {
+                Text(if (state.isArmed) "DISARM" else "ARM & LOCK")
+            }
+        }
+    }
+}
+
+private fun DrawScope.drawTriangle(center: Offset, color: Color, rotationDeg: Float) {
+    val radius = 25f
+    val path = Path().apply {
+        moveTo(center.x, center.y - radius)
+        lineTo(center.x - radius * 0.5f, center.y + radius * 0.5f)
+        lineTo(center.x + radius * 0.5f, center.y + radius * 0.5f)
+        close()
+    }
+    rotate(degrees = rotationDeg, pivot = center) {
+        drawPath(path = path, color = color)
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\MapViewModel.kt ---
+package com.clearframe.app
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.clearframe.app.hud.Z100HudMirror
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+private const val LOCK_X_FRACTION = 0.3758f
+private const val LOCK_Y_FRACTION = 0.8111f
+private const val STEP_DISTANCE = 0.03f
+
+data class MapUiState(
+    val isArmed: Boolean = false,
+    val headingRaw: Float = 0f,
+    val headingOffset: Float = 0f,
+    val headingForMove: Float = 0f,
+    val posX: Float = LOCK_X_FRACTION,
+    val posY: Float = LOCK_Y_FRACTION
+)
+
+class MapViewModel(application: Application) : AndroidViewModel(application) {
+    private val _uiState = MutableStateFlow(MapUiState())
+    val uiState = _uiState.asStateFlow()
+
+    private val mirror = Z100HudMirror(application, pixelsPerMeter = 12.5f)
+
+    private val motionTracker = MotionTracker(
+        context = application,
+        onStep = { steps -> if (_uiState.value.isArmed) moveBySteps(steps) },
+        onHeadingUpdate = { newHeading -> handleHeadingUpdate(newHeading) }
+    )
+
+    init {
+        viewModelScope.launch {
+            uiState.collect { state ->
+                if (state.isArmed) {
+                    mirror.updateNormalized(state.posX, state.posY, state.headingForMove)
+                }
+            }
+        }
+    }
+
+    fun toggleArmState() {
+        val wasArmed = _uiState.value.isArmed
+        val isNowArmed = !wasArmed
+        _uiState.update { it.copy(isArmed = isNowArmed) }
+
+        if (isNowArmed) {
+            startTracking()
+            alignForwardAtLock()
+        } else {
+            stopTracking()
+        }
+    }
+
+    fun alignForwardAtLock() {
+        val currentRawHeading = _uiState.value.headingRaw
+        val newOffset = normalizeDeg(-currentRawHeading)
+        _uiState.update {
+            it.copy(
+                posX = LOCK_X_FRACTION,
+                posY = LOCK_Y_FRACTION,
+                headingOffset = newOffset
+            )
+        }
+    }
+
+    // These are now public
+    fun startTracking() {
+        motionTracker.start()
+        mirror.start()
+    }
+
+    fun stopTracking() {
+        motionTracker.stop()
+        mirror.stop()
+    }
+
+    private fun handleHeadingUpdate(newHeading: Float) {
+        val state = _uiState.value
+        val target = normalizeDeg(newHeading + state.headingOffset)
+        val smoothed = smoothAngle(state.headingForMove, target, 0.2f)
+        _uiState.update { it.copy(headingRaw = newHeading, headingForMove = smoothed) }
+    }
+
+    private fun moveBySteps(n: Int) {
+        if (n <= 0) return
+        val state = _uiState.value
+        val theta = Math.toRadians(state.headingForMove.toDouble())
+        val step = STEP_DISTANCE * n
+        val dx = (kotlin.math.sin(theta)).toFloat() * step
+        val dy = (-kotlin.math.cos(theta)).toFloat() * step
+        _uiState.update {
+            it.copy(
+                posX = (state.posX + dx).coerceIn(0f, 1f),
+                posY = (state.posY + dy).coerceIn(0f, 1f)
+            )
+        }
+    }
+
+    private fun normalizeDeg(d: Float): Float {
+        var x = d % 360f
+        if (x < 0f) x += 360f
+        return x
+    }
+
+    private fun smoothAngle(prev: Float, new: Float, alpha: Float): Float {
+        val diff = ((new - prev + 540f) % 360f) - 180f
+        return normalizeDeg(prev + alpha * diff)
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\MotionTracker.kt ---
+package com.clearframe.app
+
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import kotlin.math.sqrt
+import java.lang.Math.toDegrees // <-- fixes 'toDegrees' unresolved
+
+/**
+ * Emits step counts (1 per detected step) and heading degrees [0,360).
+ * Uses TYPE_STEP_DETECTOR when available; falls back to accel heuristic.
+ */
+class MotionTracker(
+    context: Context,
+    private val onStep: (Int) -> Unit,
+    private val onHeadingUpdate: (Float) -> Unit
+) : SensorEventListener {
+
+    private val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+
+    // Heading sources
+    private val rotVec: Sensor? = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+    private val accelForHeading: Sensor? = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private val magnet: Sensor? = sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
+    private var haveA = false
+    private var haveM = false
+    private var aVals = FloatArray(3)
+    private var mVals = FloatArray(3)
+
+    // Step sources
+    private val stepDetector: Sensor? = sm.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
+    private val accelForSteps: Sensor? = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private var lastAccelStepNs = 0L
+
+    private var running = false
+
+    fun start() {
+        if (running) return
+        running = true
+
+        // Steps
+        if (stepDetector != null) {
+            sm.registerListener(this, stepDetector, SensorManager.SENSOR_DELAY_GAME)
+        } else if (accelForSteps != null) {
+            sm.registerListener(this, accelForSteps, SensorManager.SENSOR_DELAY_GAME)
+        }
+
+        // Heading
+        if (rotVec != null) {
+            sm.registerListener(this, rotVec, SensorManager.SENSOR_DELAY_GAME)
+        } else {
+            if (accelForHeading != null) sm.registerListener(this, accelForHeading, SensorManager.SENSOR_DELAY_GAME)
+            if (magnet != null) sm.registerListener(this, magnet, SensorManager.SENSOR_DELAY_GAME)
+        }
+    }
+
+    fun stop() {
+        if (!running) return
+        running = false
+        sm.unregisterListener(this)
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+
+    override fun onSensorChanged(e: SensorEvent) {
+        when (e.sensor.type) {
+            Sensor.TYPE_STEP_DETECTOR -> onStep(1)
+
+            Sensor.TYPE_ACCELEROMETER -> {
+                // Steps fallback
+                if (accelForSteps?.type == Sensor.TYPE_ACCELEROMETER) maybeAccelStep(e.timestamp, e.values)
+                // Heading fallback
+                if (accelForHeading?.type == Sensor.TYPE_ACCELEROMETER) {
+                    aVals = e.values.clone()
+                    haveA = true
+                    maybeHeadingFallback()
+                }
+            }
+
+            Sensor.TYPE_ROTATION_VECTOR -> {
+                val R = FloatArray(9)
+                SensorManager.getRotationMatrixFromVector(R, e.values)
+                val ori = FloatArray(3)
+                SensorManager.getOrientation(R, ori)
+                val deg = toDegrees(ori[0].toDouble()).toFloat()
+                onHeadingUpdate(normalizeDeg(deg))
+            }
+
+            Sensor.TYPE_MAGNETIC_FIELD -> {
+                mVals = e.values.clone()
+                haveM = true
+                maybeHeadingFallback()
+            }
+        }
+    }
+
+    private fun maybeAccelStep(tNs: Long, a: FloatArray) {
+        // Simple peak detector; tune thresholds if needed.
+        val mag = sqrt((a[0]*a[0] + a[1]*a[1] + a[2]*a[2]).toDouble()).toFloat()
+        val threshold = 11.2f
+        val minGap = 250_000_000L // 250 ms
+        if (mag > threshold && (tNs - lastAccelStepNs) > minGap) {
+            lastAccelStepNs = tNs
+            onStep(1)
+        }
+    }
+
+    private fun maybeHeadingFallback() {
+        if (!haveA || !haveM) return
+        val R = FloatArray(9)
+        val I = FloatArray(9)
+        if (!SensorManager.getRotationMatrix(R, I, aVals, mVals)) return
+        val ori = FloatArray(3)
+        SensorManager.getOrientation(R, ori)
+        val deg = toDegrees(ori[0].toDouble()).toFloat()
+        onHeadingUpdate(normalizeDeg(deg))
+    }
+
+    private fun normalizeDeg(d: Float): Float {
+        var x = d % 360f
+        if (x < 0f) x += 360f
+        return x
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\PixelConverters.kt ---
+package com.clearframe.app
+
+import android.graphics.Bitmap
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.min
+
+object PixelConverters {
+
+    /** ARGB_8888 -> RGB565 (2 bytes/px). */
+    fun argb8888ToRgb565(bmp: Bitmap): ByteBuffer {
+        require(bmp.config == Bitmap.Config.ARGB_8888) { "Bitmap must be ARGB_8888" }
+        val w = bmp.width; val h = bmp.height
+        val argb = IntArray(w * h)
+        bmp.getPixels(argb, 0, w, 0, 0, w, h)
+
+        val buf = ByteBuffer.allocateDirect(w * h * 2).order(ByteOrder.BIG_ENDIAN)
+        for (c in argb) {
+            val r = (c ushr 16) and 0xFF
+            val g = (c ushr 8) and 0xFF
+            val b = c and 0xFF
+            val r5 = (r ushr 3) and 0x1F
+            val g6 = (g ushr 2) and 0x3F
+            val b5 = (b ushr 3) and 0x1F
+            val v = (r5 shl 11) or (g6 shl 5) or b5
+            buf.put((v ushr 8).toByte()); buf.put((v and 0xFF).toByte())
+        }
+        buf.flip(); return buf
+    }
+
+    /** ARGB_8888 -> 8-bit luma (A8/L8). */
+    fun argb8888ToA8(bmp: Bitmap): ByteBuffer {
+        require(bmp.config == Bitmap.Config.ARGB_8888)
+        val w = bmp.width; val h = bmp.height
+        val argb = IntArray(w * h)
+        bmp.getPixels(argb, 0, w, 0, 0, w, h)
+
+        val buf = ByteBuffer.allocateDirect(w * h)
+        for (c in argb) {
+            val r = (c ushr 16) and 0xFF
+            val g = (c ushr 8) and 0xFF
+            val b = c and 0xFF
+            val y = (0.299f * r + 0.587f * g + 0.114f * b).toInt()
+            buf.put(y.toByte())
+        }
+        buf.flip(); return buf
+    }
+
+    /** Keep aspect; scale to target WxH. */
+    fun scaleTo(bmp: Bitmap, targetW: Int, targetH: Int): Bitmap {
+        val sx = targetW / bmp.width.toFloat()
+        val sy = targetH / bmp.height.toFloat()
+        val s = min(sx, sy)
+        return Bitmap.createScaledBitmap(
+            bmp,
+            (bmp.width * s).toInt().coerceAtLeast(1),
+            (bmp.height * s).toInt().coerceAtLeast(1),
+            true
+        )
+    }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\UltraliteReflectionTransport.kt ---
+package com.clearframe.app
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.util.Log
+import com.clearframe.app.hud.LinkStatus
+import java.lang.reflect.Method
+
+/**
+ * Reflection-based bridge to Vuzix Ultralite-style APIs.
+ * It compiles without the vendor SDK and degrades to logs if nothing is found.
+ *
+ * Public API (used by Z100HudMirror / UI):
+ *   - connect(context): Boolean
+ *   - requestControl(): Boolean
+ *   - pingText(title, msg): Unit
+ *   - sendImage(bitmap): Unit   (not used by UI yet, but ready)
+ *   - status(): LinkStatus?
+ *   - disconnect(): Unit
+ */
+object UltraliteReflectionTransport {
+    private const val TAG = "ULT_REFLECT"
+
+    // ---------- Class & method candidates (broad) ----------
+    private val classCandidates = listOf(
+        "com.vuzix.ultralite.UltraliteSDK",
+        "com.vuzix.ultralite.UltraliteManager",
+        "com.vuzix.ultralite.Ultralite",
+        "com.vuzix.glasses.ultralite.UltraliteManager",
+        "com.vuzix.glasses.ultralite.UltraliteSDK",
+        "com.vuzix.connect.UltraliteManager",
+        "com.vuzix.hud.UltraliteManager"
+    )
+
+    private val initNames = setOf(
+        "initialize","initialise","init","start","connect","open","bind","link",
+        "enable","acquire","activate","attach","startSession","connectToDevice","bindService"
+    )
+    private val connectNames = setOf("connect","open","bind","start")
+    private val linkNames    = setOf("link","startSession","connectToDevice","attach")
+    private val reqCtrlNames = setOf("requestControl","acquire","takeControl","enableControl")
+    private val discNames    = setOf("disconnect","stop","close","release")
+
+    private val textNames    = setOf("sendText","sendNotification","showText","toast","notify")
+    private val isConnNames  = setOf("isConnected","getConnected","connected")
+    private val isLinkNames  = setOf("isLinked","getLinked","linked")
+    private val isCtrlNames  = setOf("isControlledByMe","isControlled","getControlledByMe")
+
+    private val frameNames   = listOf("sendFrame","sendImage","display","displayFrame","pushFrame","render")
+
+    // ---------- Resolved reflection artifacts ----------
+    private var sdk: Any? = null
+    private var mInit: Method? = null
+    private var mConnect: Method? = null
+    private var mLink: Method? = null
+    private var mReqCtrl: Method? = null
+    private var mDisconnect: Method? = null
+    private var mSendText: Method? = null
+    private var mSendImage: Method? = null
+    private var mIsConnected: Method? = null
+    private var mIsLinked: Method? = null
+    private var mIsControlled: Method? = null
+
+    // ---------- Public API ----------
+    fun connect(context: Context): Boolean {
+        ensureSdk()
+        val s = sdk ?: run {
+            Log.i(TAG, "No SDK classes present; log-only mode.")
+            return false
+        }
+
+        // Optional generic init(Context)
+        mInit = mInit ?: findByNames(s.javaClass, initNames, preferContext = true)
+        invokeMaybe(s, mInit, context)
+
+        // Try to connect/bind/open
+        mConnect = mConnect ?: findByNames(s.javaClass, connectNames, allowZeroParam = true, preferContext = true)
+        invokeMaybe(s, mConnect, context)
+
+        // Try link/startSession/etc
+        mLink = mLink ?: findByNames(s.javaClass, linkNames, allowZeroParam = true, preferContext = true)
+        invokeMaybe(s, mLink, context)
+
+        // Resolve getters
+        mIsConnected = mIsConnected ?: findGetter(s.javaClass, isConnNames)
+        mIsLinked    = mIsLinked    ?: findGetter(s.javaClass, isLinkNames)
+        mIsControlled= mIsControlled?: findGetter(s.javaClass, isCtrlNames)
+
+        return status()?.connected == true
+    }
+
+    fun requestControl(): Boolean {
+        val s = sdk ?: return false
+        mReqCtrl = mReqCtrl ?: findByNames(s.javaClass, reqCtrlNames, allowZeroParam = true, preferContext = false)
+        val r = invokeMaybe(s, mReqCtrl)
+        return (r as? Boolean) ?: (status()?.controlledByMe == true)
+    }
+
+    fun pingText(title: String, msg: String) {
+        val s = sdk ?: run { Log.i(TAG, "pingText: no SDK instance"); return }
+        mSendText = mSendText ?: findTextSender(s.javaClass)
+        if (mSendText == null) { Log.i(TAG, "No text/notification method found"); return }
+        try {
+            when (mSendText!!.parameterCount) {
+                1 -> mSendText!!.invoke(s, msg)
+                2 -> mSendText!!.invoke(s, title, msg)
+                else -> mSendText!!.invoke(s, title, msg) // best effort
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "pingText failed", t)
+        }
+    }
+
+    fun sendImage(bitmap: Bitmap) {
+        val s = sdk ?: run { Log.i(TAG, "sendImage: no SDK instance"); return }
+        mSendImage = mSendImage ?: findFrameSender(s.javaClass)
+        if (mSendImage == null) { Log.i(TAG, "No frame/image method found"); return }
+        try {
+            val p = mSendImage!!.parameterTypes.first()
+            if (Bitmap::class.java.isAssignableFrom(p)) {
+                mSendImage!!.invoke(s, bitmap)
+            } else {
+                val baos = java.io.ByteArrayOutputStream()
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos)
+                mSendImage!!.invoke(s, baos.toByteArray())
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "sendImage failed", t)
+        }
+    }
+
+    fun status(): LinkStatus? {
+        val s = sdk ?: return LinkStatus(false, false, false)
+        fun callBool(m: Method?): Boolean =
+            try { (m?.invoke(s) as? Boolean) ?: false } catch (_: Throwable) { false }
+        return LinkStatus(
+            connected      = callBool(mIsConnected),
+            linked         = callBool(mIsLinked),
+            controlledByMe = callBool(mIsControlled)
+        )
+    }
+
+    fun disconnect() {
+        val s = sdk ?: return
+        mDisconnect = mDisconnect ?: findByNames(s.javaClass, discNames, allowZeroParam = true)
+        invokeMaybe(s, mDisconnect)
+    }
+
+    // ---------- Internals ----------
+    private fun ensureSdk() {
+        if (sdk != null) return
+        for (cn in classCandidates) {
+            try {
+                val clazz = Class.forName(cn)
+                sdk = try {
+                    clazz.getDeclaredConstructor().apply { isAccessible = true }.newInstance()
+                } catch (_: Throwable) {
+                    // Some managers expose a static singleton (e.g., getInstance/get())
+                    clazz.methods.firstOrNull {
+                        (it.name.equals("getInstance", true) || it.name.equals("get", true))
+                                && it.parameterCount == 0
+                    }?.invoke(null)
+                }
+                if (sdk != null) {
+                    Log.i(TAG, "Using SDK class: $cn")
+                    break
+                }
+            } catch (_: Throwable) {
+                // try next
+            }
+        }
+        if (sdk == null) Log.i(TAG, "No Ultralite class found; staying in log-only mode.")
+    }
+
+    private fun findByNames(
+        cl: Class<*>,
+        names: Collection<String>,
+        allowZeroParam: Boolean = false,
+        preferContext: Boolean = false
+    ): Method? {
+        // Prefer Context-arg if requested
+        if (preferContext) {
+            cl.methods.firstOrNull { m ->
+                names.any { it.equals(m.name, true) } &&
+                        m.parameterCount == 1 &&
+                        Context::class.java.isAssignableFrom(m.parameterTypes[0])
+            }?.let { return it.apply { isAccessible = true } }
+        }
+        // Otherwise, any matching name (optionally zero-arg)
+        return cl.methods.firstOrNull { m ->
+            names.any { it.equals(m.name, true) } &&
+                    (if (allowZeroParam) m.parameterCount in 0..1 else m.parameterCount == 1)
+        }?.apply { isAccessible = true }
+    }
+
+    private fun findGetter(cl: Class<*>, names: Collection<String>): Method? =
+        cl.methods.firstOrNull { m ->
+            names.any { it.equals(m.name, true) } &&
+                    m.parameterCount == 0 &&
+                    (m.returnType == java.lang.Boolean.TYPE || m.returnType == java.lang.Boolean::class.java)
+        }?.apply { isAccessible = true }
+
+    private fun findTextSender(cl: Class<*>): Method? =
+        cl.methods.firstOrNull { m ->
+            textNames.any { it.equals(m.name, true) } && m.parameterCount in 1..3
+        }?.apply { isAccessible = true }
+
+    private fun findFrameSender(cl: Class<*>): Method? {
+        for (name in frameNames) {
+            cl.methods.firstOrNull { m ->
+                m.name.equals(name, true) &&
+                        m.parameterCount == 1 &&
+                        (Bitmap::class.java.isAssignableFrom(m.parameterTypes[0]) ||
+                                ByteArray::class.java.isAssignableFrom(m.parameterTypes[0]))
+            }?.let { return it.apply { isAccessible = true } }
+        }
+        return null
+    }
+
+    private fun invokeMaybe(target: Any, method: Method?, vararg args: Any?): Any? =
+        try { method?.invoke(target, *args) } catch (t: Throwable) {
+            Log.w(TAG, "invoke ${method?.name} failed", t); null
+        }
+}
+
+
+
+--- FILE: app\src\main\java\com\clearframe\app\UltraliteTransport.kt ---
+package com.clearframe.app
+
+import android.graphics.Bitmap
+
+/** Minimal surface for Z100 streaming. */
+interface UltraliteTransport {
+    fun connect(): Boolean
+    fun isConnected(): Boolean
+    fun sendBitmap(bmp: Bitmap): Boolean
+    fun disconnect()
+}
+
+/** Logger transport so you can run even before SDK binding is confirmed. */
+class LogTransport : UltraliteTransport {
+    override fun connect() = true
+    override fun isConnected() = true
+    override fun sendBitmap(bmp: Bitmap): Boolean {
+        android.util.Log.d("ULT_TRANSPORT", "sendBitmap ${bmp.width}x${bmp.height}")
+        return true
+    }
+    override fun disconnect() {}
+}
+
+
+
+--- FILE: app\src\test\java\com\clearframe\app\ExampleUnitTest.kt ---
+package com.clearframe.app
+
+import org.junit.Test
+
+import org.junit.Assert.*
+
+/**
+ * Example local unit test, which will execute on the development machine (host).
+ *
+ * See [testing documentation](http://d.android.com/tools/testing).
+ */
+class ExampleUnitTest {
+    @Test
+    fun addition_isCorrect() {
+        assertEquals(4, 2 + 2)
+    }
+}
+
+
+

@@ -1,0 +1,41 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MotionTracker.kt</file>
+  <line>93</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MotionTracker void onSensorChanged(android.hardware.SensorEvent e)" />
+  <problem_class id="LocalVariableName" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Local variable naming convention</problem_class>
+  <description>Local variable name &lt;code&gt;R&lt;/code&gt; should start with a lowercase letter #loc</description>
+  <highlighted_element>R</highlighted_element>
+  <language>kotlin</language>
+  <offset>20</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MotionTracker.kt</file>
+  <line>122</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MotionTracker void maybeHeadingFallback()" />
+  <problem_class id="LocalVariableName" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Local variable naming convention</problem_class>
+  <description>Local variable name &lt;code&gt;R&lt;/code&gt; should start with a lowercase letter #loc</description>
+  <highlighted_element>R</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/clearframe/app/MotionTracker.kt</file>
+  <line>123</line>
+  <module>ClearFrameApp2.app.main</module>
+  <package>com.clearframe.app</package>
+  <entry_point TYPE="method" FQNAME="com.clearframe.app.MotionTracker void maybeHeadingFallback()" />
+  <problem_class id="LocalVariableName" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Local variable naming convention</problem_class>
+  <description>Local variable name &lt;code&gt;I&lt;/code&gt; should start with a lowercase letter #loc</description>
+  <highlighted_element>I</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem>
+</problems>

@@ -1,0 +1,154 @@
+﻿package com.clearframe.app
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.compose.runtime.livedata.observeAsState // <-- requires runtime-livedata dep
+
+// Ultralite SDK
+import com.vuzix.ultralite.UltraliteSDK
+import com.vuzix.ultralite.Layout
+
+/**
+ * IMPORTANT:
+ * In app/build.gradle, ensure you have:
+ * implementation("androidx.compose.runtime:runtime-livedata:<latest>")
+ */
+class MainActivity : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContent {
+            MaterialTheme {
+                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    MotionScreen()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MotionScreen() {
+    val context = LocalContext.current
+    val sdk = remember(context) { UltraliteSDK.get(context) }
+
+    // Ultralite connection state (LiveData -> Compose State)
+    val connected by sdk.getConnected().observeAsState(false)
+    val controlled by sdk.getControlled().observeAsState(false)
+
+    // Runtime permissions we need for Bluetooth (SDK 31+ needs the new ones)
+    val requiredPermissions = remember {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            arrayOf(
+                Manifest.permission.BLUETOOTH_SCAN,
+                Manifest.permission.BLUETOOTH_CONNECT
+            )
+        } else {
+            // On older versions these are normal/legacy; keep for safety.
+            arrayOf(
+                Manifest.permission.BLUETOOTH,
+                Manifest.permission.BLUETOOTH_ADMIN
+            )
+        }
+    }
+
+    // Are all permissions currently granted?
+    val allGranted by remember {
+        derivedStateOf {
+            requiredPermissions.all { perm ->
+                ContextCompat.checkSelfPermission(context, perm) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+    }
+
+    // Ask for permissions from inside Compose (safe to create during RESUMED)
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { resultMap ->
+        // Optional: log what came back
+        Log.d("ClearFrame", "Permission results: $resultMap")
+    }
+
+    // If permissions are granted, we can proactively query state or request control
+    LaunchedEffect(allGranted) {
+        if (allGranted) {
+            Log.d("ClearFrame", "Perms granted -> Z100 Connected=$connected, Controlled=$controlled")
+            // No-ops here by default; you can auto-request control if you want:
+            // sdk.requestControl()
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = "Z100 Connected: $connected")
+        Text(text = "Z100 Controlled: $controlled")
+        Spacer(Modifier.height(16.dp))
+
+        if (!allGranted) {
+            Button(onClick = { permissionLauncher.launch(requiredPermissions) }) {
+                Text("Grant Bluetooth Permissions")
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = {
+                    val ok = sdk.requestControl()
+                    Log.d("ClearFrame", "requestControl() -> $ok")
+                }) { Text("Request Control") }
+
+                Button(onClick = {
+                    sdk.releaseControl()
+                    Log.d("ClearFrame", "releaseControl()")
+                }) { Text("Release Control") }
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = {
+                    // Simple layout demo; adjust index as needed by your app
+                    sdk.setLayout(Layout.DEFAULT, 0)
+                    Log.d("ClearFrame", "setLayout(DEFAULT)")
+                }) { Text("Layout: DEFAULT") }
+
+                Button(onClick = {
+                    sdk.sendText("Hello Z100")
+                    Log.d("ClearFrame", "sendText()")
+                }) { Text("Send Text") }
+            }
+        }
+    }
+}
