@@ -1,6 +1,4 @@
 ﻿package com.clearframe.app
-
-import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -14,11 +12,13 @@ import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.Manifest
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.provider.Settings
+import android.util.Log
 import android.view.MotionEvent
 import android.view.Surface
 import android.view.ViewGroup
@@ -29,6 +29,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnLayout
+import com.clearframe.app.hud.HudController
+import com.clearframe.app.hud.HudParams
+import com.clearframe.app.hud.HudPermissions
+import com.clearframe.app.hud.LogcatHudClient
+import com.clearframe.app.hud.PhoneHeadingProvider
+import com.clearframe.app.hud.ThrottledHudSender
 import kotlin.math.*
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
@@ -469,3 +475,5 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         }
     }
 }
+
+

@@ -1,87 +1,88 @@
 ﻿package com.clearframe.app.hud
 
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Matrix
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.PorterDuff
+import android.graphics.*
 import kotlin.math.min
 
-/**
- * Builds 640x400 HUD frames from a full-res map bitmap.
- * - Centers view around (posXpx, posYpx) in *map pixel* space
- * - Rotates so the user's heading points UP on the HUD
- * - Scales so a window of [windowMetersW x windowMetersH] is visible
- */
-class HudMirrorRenderer(
-    private val baseMap: Bitmap,
-    private val pixelsPerMeter: Float,
-    private val hudWidth: Int = 640,
-    private val hudHeight: Int = 400,
-    private val windowMetersW: Float = 20f,
-    private val windowMetersH: Float = 10f
-) {
-    private val windowPxW = windowMetersW * pixelsPerMeter
-    private val windowPxH = windowMetersH * pixelsPerMeter
+data class HudParams(
+    val outWidth: Int = 320,
+    val outHeight: Int = 240,
+    val cropRadiusPx: Float = 220f,
+    val arrowSizePx: Float = 14f,
+    val strokePx: Float = 2f
+)
 
-    // Reuse the output bitmap/canvas each frame to avoid GC churn
-    private val outBitmap: Bitmap =
-        Bitmap.createBitmap(hudWidth, hudHeight, Bitmap.Config.ARGB_8888)
-    private val outCanvas = Canvas(outBitmap)
-
-    private val bmpPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val triFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
-    private val triStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.BLACK; style = Paint.Style.STROKE; strokeWidth = 3f
-    }
+object HudMirrorRenderer {
 
     /**
-     * @param posXpx, posYpx Current position in *baseMap pixel coordinates*
-     * @param headingRadClockwise Heading (clockwise, radians). 0 means "up".
+     * Render a rotated, cropped HUD from the source map with a triangle centered (user).
+     * headingDeg: 0 = facing north. We rotate the MAP by -heading so the triangle points up.
+     * userX/Y are pixel coords in the source map's space.
      */
-    fun buildFrame(
-        posXpx: Float,
-        posYpx: Float,
-        headingRadClockwise: Float
+    fun render(
+        sourceMap: Bitmap,
+        userX: Float,
+        userY: Float,
+        headingDeg: Float,
+        params: HudParams = HudParams()
     ): Bitmap {
-        // Clear to black
-        outCanvas.drawColor(Color.BLACK, PorterDuff.Mode.SRC)
+        val crop = cropSquare(sourceMap, userX, userY, params.cropRadiusPx)
+        val rotated = rotateBitmap(crop, -headingDeg)
+        val scaled = Bitmap.createScaledBitmap(rotated, params.outWidth, params.outHeight, true)
+        val canvas = Canvas(scaled)
+        drawUserTriangle(canvas, scaled.width / 2f, scaled.height / 2f, params)
+        return scaled
+    }
 
-        // World -> screen transform
-        val m = Matrix().apply {
-            // 1) move player to origin
-            postTranslate(-posXpx, -posYpx)
-            // 2) rotate world so heading faces up
-            val degCW = Math.toDegrees(headingRadClockwise.toDouble()).toFloat()
-            postRotate(-degCW)
-            // 3) scale so window fits HUD
-            val sx = hudWidth / windowPxW
-            val sy = hudHeight / windowPxH
-            val s = min(sx, sy)
-            postScale(s, s)
-            // 4) center on HUD
-            postTranslate(hudWidth / 2f, hudHeight / 2f)
+    private fun cropSquare(src: Bitmap, cx: Float, cy: Float, radius: Float): Bitmap {
+        val left = (cx - radius).coerceIn(0f, src.width.toFloat())
+        val top  = (cy - radius).coerceIn(0f, src.height.toFloat())
+        val right = (cx + radius).coerceIn(0f, src.width.toFloat())
+        val bottom = (cy + radius).coerceIn(0f, src.height.toFloat())
+        val w = (right - left).toInt().coerceAtLeast(1)
+        val h = (bottom - top).toInt().coerceAtLeast(1)
+        return Bitmap.createBitmap(
+            src,
+            left.toInt(),
+            top.toInt(),
+            min(w, src.width - left.toInt()),
+            min(h, src.height - top.toInt())
+        )
+    }
+
+    private fun rotateBitmap(src: Bitmap, degrees: Float): Bitmap {
+        val m = Matrix()
+        m.postRotate(degrees)
+        return Bitmap.createBitmap(src, 0, 0, src.width, src.height, m, true)
+    }
+
+    private fun drawUserTriangle(
+        canvas: Canvas,
+        cx: Float,
+        cy: Float,
+        params: HudParams
+    ) {
+        val paintFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = Color.WHITE
+        }
+        val paintStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = params.strokePx
+            color = Color.BLACK
         }
 
-        // Draw map with transform (clipped to HUD)
-        outCanvas.drawBitmap(baseMap, m, bmpPaint)
+        val s = params.arrowSizePx
+        val p1 = PointF(cx, cy - s)           // tip up (forward)
+        val p2 = PointF(cx - s * 0.6f, cy + s * 0.8f)
+        val p3 = PointF(cx + s * 0.6f, cy + s * 0.8f)
 
-        // Optional “you are here” arrow at center
-        val cx = hudWidth / 2f
-        val cy = hudHeight / 2f
-        val tri = Path().apply {
-            moveTo(cx, cy - 20f)
-            lineTo(cx - 12f, cy + 12f)
-            lineTo(cx + 12f, cy + 12f)
-            close()
-        }
-        outCanvas.drawPath(tri, triFill)
-        outCanvas.drawPath(tri, triStroke)
+        val path = Path()
+        path.moveTo(p1.x, p1.y)
+        path.lineTo(p2.x, p2.y)
+        path.lineTo(p3.x, p3.y)
+        path.close()
 
-        return outBitmap
+        canvas.drawPath(path, paintFill)
+        canvas.drawPath(path, paintStroke)
     }
 }
-
-
