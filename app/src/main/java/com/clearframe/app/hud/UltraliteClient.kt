@@ -33,3 +33,4 @@ class VuzixUltraliteClient : UltraliteSDK {
         // TODO: sdk.disconnect()
     }
 }
+

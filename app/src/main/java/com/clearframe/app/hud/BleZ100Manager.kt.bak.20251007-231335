@@ -1,0 +1,117 @@
+﻿package com.clearframe.app.hud
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
+import android.bluetooth.le.*
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.core.content.ContextCompat
+
+class BleZ100Manager(private val context: Context) {
+
+    private val btMgr: BluetoothManager? =
+        context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
+    private val adapter: BluetoothAdapter? get() = btMgr?.adapter
+
+    private var scanning = false
+    private var cb: ScanCallback? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private var timeout: Runnable? = null
+
+    private fun hasConnectPerm(): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            ContextCompat.checkSelfPermission(context, "android.permission.BLUETOOTH_CONNECT") == PackageManager.PERMISSION_GRANTED
+        else true
+
+    private fun safeName(dev: BluetoothDevice?): String =
+        try { if (hasConnectPerm()) dev?.name ?: "Unknown" else "Unknown" } catch (_: SecurityException) { "Unknown" }
+
+    private fun safeAddr(dev: BluetoothDevice?): String =
+        try { if (hasConnectPerm()) dev?.address ?: "Unknown" else "Unknown" } catch (_: SecurityException) { "Unknown" }
+
+    @SuppressLint("MissingPermission")
+    fun startScan(
+        onFound: (BluetoothDevice) -> Unit,
+        onConnected: (BluetoothDevice) -> Unit,
+        onFailed: (String) -> Unit,
+        durationMs: Long = 20_000L,
+        logAll: Boolean = true
+    ) {
+        if (scanning) return
+        val scanner = adapter?.bluetoothLeScanner
+        if (scanner == null) {
+            onFailed("BLE scanner not available")
+            return
+        }
+
+        val settings = ScanSettings.Builder()
+            .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
+            .build()
+
+        // Empty filter list => see EVERY advertising packet. We'll match in code.
+        val filters = emptyList<ScanFilter>()
+
+        cb = object : ScanCallback() {
+            override fun onScanResult(callbackType: Int, result: ScanResult) {
+                val dev = result.device
+                val name = safeName(dev)
+                val addr = safeAddr(dev)
+
+                if (logAll) {
+                    val rec = result.scanRecord
+                    val uuids = rec?.serviceUuids?.joinToString()
+                    val mdataSize = rec?.manufacturerSpecificData?.size() ?: 0
+                    Log.d("Z100_SCAN", "device=$name addr=$addr rssi=${result.rssi} uuids=$uuids mData=$mdataSize")
+                }
+
+                val matchedName = name.contains("vuzix", true) ||
+                                  name.contains("ultralite", true) ||
+                                  name.contains("z100", true)
+
+                if (matchedName) {
+                    stopScan()
+                    Log.d("Z100", "Matched candidate: $name ($addr)")
+                    onFound(dev)
+                    // We'll connect with the proper SDK later; for now we just report the find.
+                }
+            }
+
+            override fun onBatchScanResults(results: MutableList<ScanResult>) {
+                results.forEach { onScanResult(ScanSettings.CALLBACK_TYPE_ALL_MATCHES, it) }
+            }
+
+            override fun onScanFailed(errorCode: Int) {
+                scanning = false
+                Log.e("Z100", "Scan failed: $errorCode")
+                onFailed("Scan failed: $errorCode")
+            }
+        }
+
+        Log.d("Z100", "Starting BLE scan…")
+        scanning = true
+        scanner.startScan(filters, settings, cb)
+
+        timeout = Runnable {
+            if (!scanning) return@Runnable
+            stopScan()
+            Log.w("Z100", "Scan timeout, stopping.")
+            onFailed("Z100 not found. Is it powered on and in range?")
+        }.also { handler.postDelayed(it, durationMs) }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun stopScan() {
+        if (!scanning) return
+        val scanner = adapter?.bluetoothLeScanner ?: return
+        try { scanner.stopScan(cb) } catch (_: Exception) {}
+        scanning = false
+        timeout?.let { handler.removeCallbacks(it) }
+    }
+}

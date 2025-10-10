@@ -1,4 +1,4 @@
-package com.clearframe.app
+﻿package com.clearframe.app
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -222,3 +222,4 @@ object UltraliteReflectionTransport {
             Log.w(TAG, "invoke ${method?.name} failed", t); null
         }
 }
+

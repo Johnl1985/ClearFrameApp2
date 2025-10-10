@@ -1,0 +1,214 @@
+package com.clearframe.app
+
+import android.graphics.*
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.vuzix.ultralite.UltraliteSDK
+
+class MainActivity : AppCompatActivity() {
+
+    private val TAG = "Z100HudMirror"
+    private lateinit var sdk: UltraliteSDK
+
+    private lateinit var txtState: TextView
+    private lateinit var btnStart: Button
+    private lateinit var btnTest: Button
+    private lateinit var btnRelease: Button
+
+    private val stateHandler = Handler(Looper.getMainLooper())
+    private val stateTick = object : Runnable {
+        override fun run() {
+            val connected = safe { sdk.isConnected() } ?: false
+            val controlled = safe { sdk.isControlled() } ?: false
+            val byMe = safe { sdk.isControlledByMe() } ?: false
+            txtState.text = "Connected=$connected • Controlled=$controlled • ByMe=$byMe"
+            btnTest.isEnabled = connected && controlled && byMe
+            stateHandler.postDelayed(this, 1000)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        sdk = UltraliteSDK.get(this)
+
+        txtState   = findViewById(R.id.txtState)
+        btnStart   = findViewById(R.id.btnStartHud)
+        btnTest    = findViewById(R.id.btnTestPattern)
+        btnRelease = findViewById(R.id.btnReleaseHud)
+
+        btnTest.isEnabled = false
+
+        btnStart.setOnClickListener { startHud() }
+        btnTest.setOnClickListener { pushCheckerboard() }
+        btnRelease.setOnClickListener { releaseHud() }
+
+        stateHandler.post(stateTick)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stateHandler.removeCallbacks(stateTick)
+    }
+
+    private fun startHud() {
+        val ok = safe { sdk.requestControl() } ?: false
+        Log.i(TAG, "requestControl() -> $ok")
+
+        val connected = safe { sdk.isConnected() } ?: false
+        val byMe = safe { sdk.isControlledByMe() } ?: false
+        val controlled = safe { sdk.isControlled() } ?: false
+        Log.i(TAG, "isConnected() -> $connected")
+        Log.i(TAG, "isControlledByMe() -> $byMe")
+        Log.i(TAG, "isControlled() -> $controlled")
+
+        if (!ok) {
+            toast("HUD: requestControl returned false")
+            return
+        }
+
+        // sdk.layout can be null on some stacks; use it only if present.
+        try {
+            sdk.layout?.let { currentLayout ->
+                try {
+                    sdk.setLayout(currentLayout, 0)
+                    Log.i(TAG, "setLayout applied")
+                } catch (t: Throwable) {
+                    Log.d(TAG, "setLayout(Layout, int) not available or failed: ${t.message}")
+                }
+            }
+        } catch (t: Throwable) {
+            Log.d(TAG, "layout not available: ${t.message}")
+        }
+
+        safe { sdk.screenOn() }
+        safe { sdk.canvas.clear() }
+        safe { sdk.canvas.commit() }
+
+        waitForControlThen(10_000) {
+            toast("HUD ready (you have control).")
+            Log.i(TAG, "HUD ready (controlled by me).")
+        }
+        toast("Requested control… watch the state line.")
+        Log.i("MainActivity", "HUD stream started.")
+    }
+
+    private fun releaseHud() {
+        try {
+            sdk.releaseControl()
+            toast("HUD control released.")
+            Log.i("MainActivity", "HUD control released.")
+        } catch (t: Throwable) {
+            Log.w(TAG, "releaseControl error", t)
+            toast("Release failed: ${t.message}")
+        }
+    }
+
+    private fun pushCheckerboard() {
+        val controlled = safe { sdk.isControlled() } ?: false
+        val byMe = safe { sdk.isControlledByMe() } ?: false
+        if (!(controlled && byMe)) {
+            toast("Not controlled yet—tap Start HUD and grant control in the Vuzix app.")
+            return
+        }
+
+        val canvas = sdk.canvas
+        val bmp = makeCheckerboard(640, 400, 20)
+
+        // Always clear first so we know each attempt starts fresh.
+        try {
+            canvas.clear()
+            canvas.commit()
+        } catch (t: Throwable) {
+            Log.w(TAG, "Canvas clear/commit failed: ${t.message}")
+        }
+
+        // Attempt 1: X/Y
+        Log.i(TAG, "Attempt drawBackground(Bitmap,int,int) ${bmp.width}x${bmp.height} at 0,0")
+        var accepted = safe { canvas.drawBackground(bmp, 0, 0) } ?: false
+        safe { canvas.commit() }
+        Log.i(TAG, "Commit after XY; accepted=$accepted")
+
+        // Attempt 2: Quad (clockwise)
+        if (!accepted) {
+            val q1 = arrayOf(
+                Point(0, 0),
+                Point(bmp.width - 1, 0),
+                Point(bmp.width - 1, bmp.height - 1),
+                Point(0, bmp.height - 1)
+            )
+            Log.i(TAG, "Attempt drawBackground(Bitmap,Point[]) CW quad")
+            accepted = safe { canvas.drawBackground(bmp, q1) } ?: false
+            safe { canvas.commit() }
+            Log.i(TAG, "Commit after CW quad; accepted=$accepted")
+        }
+
+        // Attempt 3: Quad (counter-clockwise)
+        if (!accepted) {
+            val q2 = arrayOf(
+                Point(0, 0),
+                Point(0, bmp.height - 1),
+                Point(bmp.width - 1, bmp.height - 1),
+                Point(bmp.width - 1, 0)
+            )
+            Log.i(TAG, "Attempt drawBackground(Bitmap,Point[]) CCW quad")
+            accepted = safe { canvas.drawBackground(bmp, q2) } ?: false
+            safe { canvas.commit() }
+            Log.i(TAG, "Commit after CCW quad; accepted=$accepted")
+        }
+
+        if (accepted) {
+            toast("Checkerboard pushed.")
+        } else {
+            Log.w(TAG, "All draw paths attempted; nothing confirmed.")
+            toast("Draw not confirmed.")
+        }
+    }
+
+    private fun makeCheckerboard(w: Int, h: Int, cell: Int): Bitmap {
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        for (y in 0 until h step cell) {
+            for (x in 0 until w step cell) {
+                val idx = ((x / cell) + (y / cell)) and 1
+                paint.color = if (idx == 0) Color.WHITE else Color.BLACK
+                c.drawRect(Rect(x, y, minOf(x + cell, w), minOf(y + cell, h)), paint)
+            }
+        }
+        return bmp
+    }
+
+    private fun waitForControlThen(maxMs: Int, onReady: () -> Unit) {
+        val start = System.currentTimeMillis()
+        val h = Handler(Looper.getMainLooper())
+
+        fun poll() {
+            val controlled = safe { sdk.isControlled() } ?: false
+            val byMe = safe { sdk.isControlledByMe() } ?: false
+            if (controlled && byMe) {
+                onReady()
+            } else if (System.currentTimeMillis() - start < maxMs) {
+                h.postDelayed({ poll() }, 250)
+            } else {
+                toast("Still not controlled—open the Vuzix phone app and grant control to this app, then try again.")
+            }
+        }
+        poll()
+    }
+
+    private inline fun <T> safe(block: () -> T): T? =
+        try { block() } catch (t: Throwable) { Log.w(TAG, "SDK call failed", t); null }
+
+    private fun toast(msg: String) {
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        Log.i("MainActivity", msg)
+    }
+}

@@ -1,0 +1,133 @@
+﻿package com.clearframe.app
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.le.BluetoothLeScanner
+import android.bluetooth.le.ScanCallback
+import android.bluetooth.le.ScanResult
+import android.bluetooth.le.ScanSettings
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var scanner: BluetoothLeScanner? = null
+    private var scanning = false
+
+    // Ask for runtime permissions (fires again if user denied previously)
+    private val permissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val allGranted = grants.values.all { it }
+        if (allGranted) {
+            Toast.makeText(this, "Permissions granted", Toast.LENGTH_SHORT).show()
+            startZ100Scan()
+        } else {
+            Toast.makeText(this, "Permissions denied — cannot scan.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun requiredPermissions(): Array<String> =
+        if (Build.VERSION.SDK_INT >= 31) {
+            buildList {
+                add(Manifest.permission.BLUETOOTH_SCAN)
+                add(Manifest.permission.BLUETOOTH_CONNECT)
+                add(Manifest.permission.BLUETOOTH_ADVERTISE)
+                if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+            }.toTypedArray()
+        } else {
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+
+    private fun ensureBlePermissions(onGranted: () -> Unit) {
+        val missing = requiredPermissions().filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (missing.isEmpty()) onGranted() else permissionLauncher.launch(missing.toTypedArray())
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // setContentView(R.layout.activity_main) // if you have a layout
+
+        // Request on launch, and start a scan once granted.
+        ensureBlePermissions { startZ100Scan() }
+    }
+
+    /** Public entry point if you wire a button later */
+    fun startZ100Scan() {
+        ensureBlePermissions { startZ100ScanImpl() }
+    }
+
+    @SuppressLint("MissingPermission") // guarded by ensureBlePermissions()
+    private fun startZ100ScanImpl() {
+        if (scanning) return
+        val adapter = BluetoothAdapter.getDefaultAdapter()
+        scanner = adapter.bluetoothLeScanner
+        if (scanner == null) {
+            Toast.makeText(this, "Bluetooth not available", Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val settings = ScanSettings.Builder()
+            .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
+            .build()
+
+        seen.clear()
+        Log.d("Z100", "Starting BLE scan…")
+        Toast.makeText(this, "Starting BLE scan…", Toast.LENGTH_SHORT).show()
+
+        // Start with no filters so we can see how the device advertises; we can add a filter later.
+        scanner!!.startScan(null, settings, scanCb)
+        scanning = true
+
+        // Stop after 12s
+        mainHandler.postDelayed({
+            stopScan()
+            if (seen.isEmpty()) {
+                Toast.makeText(this, "Z100 not found. Is it powered on and nearby?", Toast.LENGTH_LONG).show()
+                Log.e("Z100", "Scan timeout — no devices matched.")
+            }
+        }, 12_000)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun stopScan() {
+        if (!scanning) return
+        try { scanner?.stopScan(scanCb) } catch (_: Exception) {}
+        scanning = false
+    }
+
+    private val seen = mutableSetOf<String>()
+
+    private val scanCb = object : ScanCallback() {
+        override fun onScanResult(callbackType: Int, result: ScanResult) {
+            val dev = result.device
+            val name = dev.name ?: "(no name)"
+            val addr = dev.address
+            if (seen.add(addr) && seen.size <= 3) {
+                Toast.makeText(this@MainActivity, "Found $name ($addr)", Toast.LENGTH_SHORT).show()
+            }
+            Log.d("Z100", "FOUND name=$name addr=$addr rssi=${result.rssi} uuids=${result.scanRecord?.serviceUuids}")
+            // Once you see the real name/UUID in Logcat, add a ScanFilter to target the Z100 precisely.
+        }
+        override fun onScanFailed(errorCode: Int) {
+            Log.e("Z100", "Scan failed: $errorCode")
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopScan()
+    }
+}

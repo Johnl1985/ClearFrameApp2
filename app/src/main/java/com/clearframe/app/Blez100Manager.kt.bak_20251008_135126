@@ -1,0 +1,143 @@
+﻿package com.clearframe.app
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.bluetooth.*
+import android.bluetooth.le.*
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.core.content.ContextCompat
+
+class BleZ100Manager(private val context: Context) {
+
+    private val btMgr = context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
+    private val adapter: BluetoothAdapter? get() = btMgr.adapter
+    private val scanner: BluetoothLeScanner? get() = adapter?.bluetoothLeScanner
+
+    private var scanning = false
+    private var gatt: BluetoothGatt? = null
+    private val main = Handler(Looper.getMainLooper())
+
+    // Heuristics for naming; adjust if your device advertises a different name.
+    private val nameHints = listOf("Vuzix", "Z100", "Ultralite")
+
+    private fun hasScanPerm(): Boolean {
+        return if (Build.VERSION.SDK_INT >= 31) {
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+        } else {
+            // Pre-12 needs location for scan results
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun startScan(
+        onFound: (BluetoothDevice) -> Unit,
+        onConnected: (BluetoothDevice) -> Unit,
+        onFailed: (String) -> Unit
+    ) {
+        if (!hasScanPerm()) {
+            onFailed("Missing BLE permissions.")
+            return
+        }
+        if (scanning) return
+        val ad = adapter
+        if (ad == null || !ad.isEnabled) {
+            onFailed("Bluetooth is off.")
+            return
+        }
+
+        val filters = listOf<ScanFilter>() // or use ScanFilter.Builder().setDeviceName("Vuzix Z100").build()
+        val settings = ScanSettings.Builder()
+            .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
+            .build()
+
+        scanning = true
+        Log.d("Z100", "Starting BLE scan…")
+
+        val cb = object : ScanCallback() {
+            override fun onScanFailed(errorCode: Int) {
+                Log.e("Z100", "Scan failed: $errorCode")
+                stopScan()
+                onFailed("Scan failed: $errorCode")
+            }
+
+            override fun onScanResult(callbackType: Int, result: ScanResult) {
+                val dev = result.device ?: return
+                val name = dev.name ?: result.scanRecord?.deviceName ?: ""
+                if (nameHints.any { hint -> name.contains(hint, ignoreCase = true) }) {
+                    Log.d("Z100", "Candidate: $name  ${dev.address}")
+                    stopScan()
+                    connect(dev, onConnected, onFailed)
+                    onFound(dev)
+                }
+            }
+
+            override fun onBatchScanResults(results: MutableList<ScanResult>) {
+                results.forEach { onScanResult(ScanSettings.CALLBACK_TYPE_ALL_MATCHES, it) }
+            }
+        }
+
+        scanner?.startScan(filters, settings, cb)
+        main.postDelayed({
+            if (scanning) {
+                Log.w("Z100", "Scan timeout, stopping.")
+                stopScan()
+                onFailed("Z100 not found. Is it powered on and in range?")
+            }
+        }, 12_000)
+
+        currentScanCallback = cb
+    }
+
+    @SuppressLint("MissingPermission")
+    fun stopScan() {
+        if (!scanning) return
+        scanner?.stopScan(currentScanCallback)
+        currentScanCallback = null
+        scanning = false
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun connect(
+        device: BluetoothDevice,
+        onConnected: (BluetoothDevice) -> Unit,
+        onFailed: (String) -> Unit
+    ) {
+        try {
+            Log.d("Z100", "Connecting to ${device.address}…")
+            gatt = device.connectGatt(context, false, object : BluetoothGattCallback() {
+                override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+                    when (newState) {
+                        BluetoothProfile.STATE_CONNECTED -> {
+                            Log.d("Z100", "GATT connected (status=$status)")
+                            onConnected(device)
+                            // Typically you’d gatt.discoverServices() here, then use the Vuzix SDK to render.
+                        }
+                        BluetoothProfile.STATE_DISCONNECTED -> {
+                            Log.w("Z100", "GATT disconnected (status=$status)")
+                        }
+                    }
+                }
+            })
+        } catch (t: Throwable) {
+            onFailed("Connect error: ${t.message}")
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun disconnect() {
+        try {
+            gatt?.disconnect()
+            gatt?.close()
+        } catch (_: Throwable) { }
+        gatt = null
+    }
+
+    private var currentScanCallback: ScanCallback? = null
+}

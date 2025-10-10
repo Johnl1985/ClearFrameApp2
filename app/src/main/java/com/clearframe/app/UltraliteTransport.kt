@@ -1,4 +1,4 @@
-package com.clearframe.app
+﻿package com.clearframe.app
 
 import android.graphics.Bitmap
 
@@ -20,3 +20,4 @@ class LogTransport : UltraliteTransport {
     }
     override fun disconnect() {}
 }
+

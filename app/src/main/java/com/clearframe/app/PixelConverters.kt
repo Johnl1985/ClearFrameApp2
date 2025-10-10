@@ -1,4 +1,4 @@
-package com.clearframe.app
+﻿package com.clearframe.app
 
 import android.graphics.Bitmap
 import java.nio.ByteBuffer
@@ -59,3 +59,4 @@ object PixelConverters {
         )
     }
 }
+

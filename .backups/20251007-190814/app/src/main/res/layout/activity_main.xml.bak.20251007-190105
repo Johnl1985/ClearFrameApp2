@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/txtState"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Connected=? • Controlled=? • ByMe=?"
+        android:textSize="16sp"
+        android:paddingBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnStartHud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Start HUD" />
+
+    <Button
+        android:id="@+id/btnTestPattern"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Push Test Pattern"
+        android:layout_marginTop="12dp"
+        android:enabled="false" />
+
+    <Button
+        android:id="@+id/btnReleaseHud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Release HUD"
+        android:layout_marginTop="12dp" />
+</LinearLayout>

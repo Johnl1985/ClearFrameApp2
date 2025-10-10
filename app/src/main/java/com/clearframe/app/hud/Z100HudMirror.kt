@@ -1,4 +1,4 @@
-package com.clearframe.app
+﻿package com.clearframe.app
 
 import android.content.Context
 import android.graphics.*
@@ -392,3 +392,4 @@ class Z100HudMirror(context: Context) {
         try { Thread.sleep(ms) } catch (_: InterruptedException) {}
     }
 }
+

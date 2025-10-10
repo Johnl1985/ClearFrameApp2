@@ -1,4 +1,4 @@
-package com.clearframe.app.hud
+﻿package com.clearframe.app.hud
 
 /**
  * Simple value object for the Vuzix link state.
@@ -9,3 +9,4 @@ data class LinkStatus(
     val linked: Boolean = false,
     val controlledByMe: Boolean = false
 )
+

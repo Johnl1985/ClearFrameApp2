@@ -1,4 +1,4 @@
-package com.clearframe.app
+﻿package com.clearframe.app
 
 import android.app.Application
 import android.app.NotificationChannel
@@ -23,3 +23,4 @@ class ClearFrameApp : Application() {
         }
     }
 }
+

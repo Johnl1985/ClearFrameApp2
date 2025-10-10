@@ -1,0 +1,87 @@
+﻿package com.clearframe.app
+
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.Bundle
+import android.view.Surface
+import android.widget.ImageView
+import androidx.appcompat.app.AppCompatActivity
+import kotlin.math.abs
+
+class MainActivity : AppCompatActivity(), SensorEventListener {
+
+    private lateinit var sensorManager: SensorManager
+    private var rotationVector: Sensor? = null
+
+    private lateinit var mapView: ImageView
+
+    // matrices/arrays reused to avoid allocs
+    private val rMat = FloatArray(9)
+    private val rAdj = FloatArray(9)
+    private val orient = FloatArray(3)
+
+    // heading smoothing
+    private var currentAzimuth = 0f
+    private val alpha = 0.12f  // smoothing factor (lower = smoother)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        mapView = findViewById(R.id.schoolMap)
+
+        sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
+        rotationVector = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        rotationVector?.also {
+            sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        sensorManager.unregisterListener(this)
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) { /* no-op */ }
+
+    override fun onSensorChanged(event: SensorEvent) {
+        if (event.sensor.type != Sensor.TYPE_ROTATION_VECTOR) return
+
+        SensorManager.getRotationMatrixFromVector(rMat, event.values)
+
+        // compensate for device display rotation so azimuth is correct
+        val rot = display?.rotation ?: Surface.ROTATION_0
+        val axisX = when (rot) {
+            Surface.ROTATION_90  -> SensorManager.AXIS_Y
+            Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X
+            Surface.ROTATION_270 -> SensorManager.AXIS_MINUS_Y
+            else                 -> SensorManager.AXIS_X
+        }
+        val axisY = when (rot) {
+            Surface.ROTATION_90  -> SensorManager.AXIS_MINUS_X
+            Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_Y
+            Surface.ROTATION_270 -> SensorManager.AXIS_X
+            else                 -> SensorManager.AXIS_Y
+        }
+        SensorManager.remapCoordinateSystem(rMat, axisX, axisY, rAdj)
+        SensorManager.getOrientation(rAdj, orient)
+
+        // azimuth (radians) -> degrees [0..360)
+        var az = Math.toDegrees(orient[0].toDouble()).toFloat()
+        if (az < 0f) az += 360f
+
+        // smooth to avoid jitter; follow shortest path around the circle
+        val diff = ((az - currentAzimuth + 540f) % 360f) - 180f
+        currentAzimuth = (currentAzimuth + alpha * diff + 360f) % 360f
+
+        // rotate MAP opposite to heading so the fixed triangle points "forward"
+        // (triangle is anchored upright; map spins underneath)
+        mapView.rotation = -currentAzimuth
+    }
+}

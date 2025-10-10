@@ -10,10 +10,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // <<< THIS BLOCK IS THE FIX >>>
-        flatDir {
-            dirs("app/libs")
-        }
     }
 }
 rootProject.name = "ClearFrameApp2"
